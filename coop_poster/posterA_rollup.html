@@ -3,109 +3,58 @@
 <head>
 <meta charset="utf-8">
 <title>Co-op Roll-up Banner</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Canvas: 850 x 2000 units = 85 x 200 cm roll-up (1 unit = 1 mm) */
-:root{--navy:#0B1A4F;--navy2:#13277A;--blue:#0050E0;--sky:#0A86F0;--green:#009456;--orange:#FF4F1A;--purple:#6A0DDB;
---ink:#0E1630;--muted:#3E4769;--line:#DDE2EF;--blue-bg:#EEF4FF;--green-bg:#ECF8F2;--orange-bg:#FFF2EC;--purple-bg:#F4EEFE;--navy-bg:#EEF0F8;--yu:#EE8A2A}
+/* 850 x 2000 units = 85 x 200 cm roll-up (1 unit = 1 mm) */
+:root{--navy:#0B1A4F;--green:#009456;--green-bg:#E6F5EE;--blue:#0050E0;--orange:#FF4F1A;--purple:#6A0DDB;
+--ink:#16203F;--muted:#4A5375;--line:#E1E5EF;--bg:#F4F6FA}
 @page{size:850mm 2000mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#F5F7FC}
-body{width:850px;height:2000px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:var(--ink);font-size:15px;line-height:1.38}
-svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html,body{background:var(--bg)}
+body{width:850px;height:2000px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:var(--ink);font-size:16px;line-height:1.38}
 b{font-weight:700}
 
-/* logos strip */
-.logos{position:absolute;left:0;top:0;width:850px;height:140px;background:#fff;display:flex;align-items:center;justify-content:center;gap:46px}
-.logos img.k{height:96px}
-.logos img.y{height:118px}
-.logos .sep{width:2px;height:96px;background:var(--line)}
-.stripe{position:absolute;left:0;top:140px;width:850px;height:8px;display:flex}.stripe i{flex:1}
+.logos{position:absolute;left:0;top:0;width:850px;height:150px;background:#fff;display:flex;align-items:center;justify-content:center;gap:56px}
+.logos img.k{height:92px}.logos img.y{height:116px}
+.logos .sep{width:2px;height:90px;background:var(--line)}
 
-/* hero */
-.hero{position:absolute;left:0;top:148px;width:850px;height:280px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy2) 70%,#1B3BA8 100%);color:#fff;padding:22px 40px 0;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-50px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:conic-gradient(from -45deg,var(--blue) 0 25%,var(--green) 0 50%,var(--orange) 0 75%,var(--purple) 0 100%);opacity:.16}
-.kick{font-size:15px;letter-spacing:.22em;font-weight:800;color:#9FC2FF}
-.hero h1{font-size:70px;white-space:nowrap;line-height:1;font-weight:900;letter-spacing:-.025em;margin-top:10px}
-.hero .sub{font-size:25px;font-weight:500;color:#DCE6FF;margin-top:14px;display:flex;gap:14px;align-items:center}
-.hero .sub i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7}
-.who{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.who .nm{font-size:22px;font-weight:800}
-.pill{font-size:16px;font-weight:700;border-radius:30px;padding:6px 14px}
-.pill.mis{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
-.pill.pr{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.hero{position:absolute;left:0;top:150px;width:850px;height:220px;background:var(--navy);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero .stripe{position:absolute;left:0;bottom:0;width:100%;height:7px;display:flex}.hero .stripe i{flex:1}
+.hero h1{font-size:68px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.hero .nm{font-size:27px;font-weight:600;margin-top:14px;color:#E8EDFF}
+.hero .mj{font-size:22px;font-weight:400;margin-top:6px;color:#C3CDEB}
 
-/* info grid */
-.info{position:absolute;left:28px;top:446px;width:794px;background:#fff;border-radius:16px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);box-shadow:0 2px 10px rgba(11,26,79,.06)}
-.info .it{display:flex;gap:12px;align-items:center;padding:13px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.info .it:nth-child(3n){border-right:0}.info .it:nth-child(n+4){border-bottom:0}
-.info .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
-.info .ic svg{width:24px;height:24px;stroke:#fff}
-.info h4{font-size:15px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
-.info p{font-size:15.5px;color:var(--muted);line-height:1.28}
+.info{position:absolute;left:30px;top:396px;width:790px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info .it{background:#fff;border-radius:12px;padding:13px 16px;box-shadow:0 2px 8px rgba(11,26,79,.07)}
+.info h4{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px}
+.info h4 i{width:14px;height:14px;border-radius:50%;background:var(--green);flex:none}
+.info p{font-size:16.5px;color:var(--muted);margin-top:4px;line-height:1.28;padding-left:23px}
 
-/* columns */
-.col{position:absolute;top:628px;height:1236px;width:389px;display:flex;flex-direction:column;gap:14px}
-.l{left:28px}.r{left:433px}
-.card{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:0 2px 10px rgba(11,26,79,.06);display:flex;flex-direction:column;flex:1 0 auto}
+.col{position:absolute;top:618px;height:1046px;width:381px;display:flex;flex-direction:column;gap:22px}
+.l{left:30px}.r{left:439px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(11,26,79,.07);display:flex;flex-direction:column;flex:1 0 auto}
 .card.fix{flex:0 0 auto}
-.card>h3{font-size:22px;font-weight:800;color:#fff;padding:11px 18px;letter-spacing:-.01em}
-.body{padding:14px 18px 15px;flex:1;display:flex;flex-direction:column;justify-content:space-around}
-.about p{font-size:15.5px;color:#222b4d}
-.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
-.pipe div{border-radius:9px;padding:8px 3px;text-align:center;color:#fff;font-size:12.5px;font-weight:800;line-height:1.15}
-.note{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.note i{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none}
+.card h3{background:var(--navy);color:#fff;text-align:center;font-size:21px;font-weight:700;padding:12px 10px}
+.card h3.g{background:var(--green)}
+ul{list-style:none;padding:16px 20px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:9px}
+li{position:relative;padding-left:26px;font-size:16.5px;color:#28304F;line-height:1.35}
+li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--green)}
+li b{color:var(--navy)}
+li .ar{color:var(--green);font-weight:800}
 
-.row{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
-.row:first-child{padding-top:0}.row:last-child{border:0;padding-bottom:0}
-.bub{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
-.bub svg{width:20px;height:20px;stroke:#fff}
-.row h5{font-size:17.5px;font-weight:800;color:var(--navy);line-height:1.2}
-.row h5 em{font-style:normal;font-size:12px;font-weight:800;padding:2px 8px;border-radius:12px;margin-left:6px;vertical-align:2px;white-space:nowrap}
-.row p{font-size:15px;color:#333c5e;margin-top:2px}
-.arrow{color:var(--orange);font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.chips span{font-size:13.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--purple-bg);color:#4B0BA0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.kpi{background:var(--green-bg);border-radius:10px;text-align:center;padding:12px 6px 10px}
+.kpi b{display:block;font-size:36px;font-weight:800;color:var(--green);line-height:1;letter-spacing:-.01em}
+.kpi span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.2;font-weight:600}
 
-.eth{display:flex;flex-direction:column;gap:8px}
-.eth .e{display:flex;gap:10px;align-items:center;background:var(--navy-bg);border-radius:10px;padding:9px 12px}
-.ck{width:26px;height:26px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
-.ck svg{width:14px;height:14px;stroke:#fff;stroke-width:3}
-.eth h6{font-size:16px;font-weight:800;color:var(--navy);line-height:1.2}
-.eth p{font-size:14px;color:#3C4466;line-height:1.3}
+.take{position:absolute;left:30px;top:1686px;width:790px;height:184px;background:var(--navy);border-radius:12px;color:#fff;padding:22px 30px}
+.take h3{font-size:24px;font-weight:700}
+.take p{font-size:18px;line-height:1.45;color:#E6EBFA;margin-top:10px}
+.take p.adv{font-size:16.5px;color:#C3CDEB;margin-top:8px}
+.take p.adv b{color:#fff}
 
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.kpi{border-radius:12px;padding:12px 8px;text-align:center;color:#fff}
-.kpi b{display:block;font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1}
-.kpi span{font-size:13.5px;font-weight:600;display:block;margin-top:5px;line-height:1.25}
-
-.take{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}
-.take .body{padding:18px 20px}
-.take .t{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}
-.take .t svg{width:24px;height:24px;stroke:#FFC24D}
-.take q{display:block;font-size:17px;line-height:1.45;margin-top:10px;color:#F1F4FF}
-.take .adv{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.2);font-size:14.5px;color:#C9D4F5}
-.take .adv b{color:#fff}
-
-.val{background:linear-gradient(120deg,var(--navy),#1638A8);color:#fff;border:0;position:relative}
-.val .body{flex-direction:row;justify-content:flex-start;align-items:center;gap:18px;padding:18px 20px 52px}
-.donut{width:120px;height:120px;position:relative;flex:none}
-.donut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.donut b{font-size:28px;font-weight:900;line-height:1}.donut span{font-size:12px;opacity:.85;display:block}
-.leg h6{font-size:17px;font-weight:800}
-.leg p{font-size:15px;color:#D2DCFA;display:flex;gap:8px;align-items:center;margin-top:5px}
-.leg p i{width:11px;height:11px;border-radius:3px}
-.thanks{position:absolute;right:16px;bottom:10px;font-family:Caveat,cursive;font-size:31px;line-height:.9;color:#FFC24D;transform:rotate(-3deg);white-space:nowrap}
-
-/* footer (sits in the stand's base area) */
-.foot{position:absolute;left:0;bottom:0;width:850px;height:122px;background:var(--navy);color:#fff}
-.foot .bar{height:8px;display:flex}.foot .bar i{flex:1}
-.lcg{display:flex;height:66px}
-.lcg div{flex:1;display:flex;gap:12px;align-items:center;justify-content:center;font-weight:900;font-size:22px;letter-spacing:.16em}
-.lcg div+div{border-left:1px solid rgba(255,255,255,.18)}
-.lcg svg{width:26px;height:26px;stroke:#fff}
-.foot .ft{text-align:center;font-size:13px;color:#9FB0DE;letter-spacing:.04em}
+.foot{position:absolute;left:0;top:1894px;width:850px;height:62px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;letter-spacing:.06em}
+.foot .stripe{position:absolute;left:0;top:0;width:100%;height:6px;display:flex}.foot .stripe i{flex:1}
 </style>
 </head>
 <body>
@@ -115,149 +64,96 @@ b{font-weight:700}
   <div class="sep"></div>
   <img class="y" src="yamamah_logo.png" alt="Al Yamamah University">
 </div>
-<div class="stripe"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i></div>
 
 <header class="hero">
-  <div class="kick">CO-OP TRAINING PROGRAM · 2026</div>
   <h1>My Co-op Experience</h1>
-  <div class="sub">Learning <i></i> Contributing <i></i> Growing</div>
-  <div class="who">
-    <span class="nm">Jenan Emad Al Shaya</span>
-    <span class="pill mis">Management Information Systems (MIS)</span>
-    <span class="pill pr">Project: Health Open AI</span>
-  </div>
+  <div class="nm">Jenan Emad Al Shaya</div>
+  <div class="mj">Management Information Systems</div>
+  <div class="stripe"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i></div>
 </header>
 
 <section class="info">
-  <div class="it"><div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10M8 7h3M8 11h3M8 15h3M2 21h20"/></svg></div><div><h4>Company</h4><p>KACST – Digital Health Institute</p></div></div>
-  <div class="it"><div class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><div><h4>Position</h4><p>Co-op Student · Project Coordinator</p></div></div>
-  <div class="it"><div class="ic" style="background:var(--sky)"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><div><h4>Major</h4><p>MIS · Al Yamamah University</p></div></div>
-  <div class="it"><div class="ic" style="background:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><div><h4>Duration</h4><p>28 Jun – Dec 2026<br>(6 months)</p></div></div>
-  <div class="it"><div class="ic" style="background:var(--purple)"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h4>Location</h4><p>Riyadh, Saudi Arabia</p></div></div>
-  <div class="it"><div class="ic" style="background:var(--navy)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><h4>Supervisor</h4><p>Dr. Abdullah Almuhaimeed</p></div></div>
+  <div class="it"><h4><i></i>Company</h4><p>KACST – Digital Health Institute</p></div>
+  <div class="it"><h4><i></i>Position</h4><p>Co-op Student · Project Coordinator</p></div>
+  <div class="it"><h4><i></i>Major</h4><p>MIS · Al Yamamah University</p></div>
+  <div class="it"><h4><i></i>Duration</h4><p>28 Jun – Dec 2026<br>(6 months)</p></div>
+  <div class="it"><h4><i></i>Location</h4><p>Riyadh, Saudi Arabia</p></div>
+  <div class="it"><h4><i></i>Supervisor</h4><p>Dr. Abdullah Almuhaimeed</p></div>
 </section>
 
-<!-- LEFT -->
 <div class="col l">
-  <section class="card about">
-    <h3 style="background:var(--blue)">About the Company &amp; Role</h3>
-    <div class="body">
-      <p><b>KACST</b> is Saudi Arabia’s national science and technology agency. At its <b>Digital Health Institute</b> I worked on <b>Health Open AI</b> — a private, local AI that explains wearable-sensor data with trusted medical sources.</p>
-      <div class="pipe">
-        <div style="background:var(--purple)">Wearable sensors</div>
-        <div style="background:var(--blue)">ML activity</div>
-        <div style="background:var(--sky)">RAG sources</div>
-        <div style="background:var(--green)">Local LLM</div>
-        <div style="background:var(--orange)">Patient output</div>
-      </div>
-      <div class="note"><i></i>Research prototype — not a clinical tool.</div>
-    </div>
-  </section>
-
   <section class="card">
-    <h3 style="background:var(--purple)">What I Learned</h3>
-    <div class="body">
-      <div class="row"><div class="bub" style="background:var(--purple)"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-        <div><h5>Technical Skills</h5><div class="chips"><span>Python</span><span>Java</span><span>SPARQL</span><span>RAG</span><span>ChromaDB</span><span>Ollama</span><span>Streamlit</span><span>Git</span></div></div></div>
-      <div class="row"><div class="bub" style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
-        <div><h5>Information Systems</h5><p>Connecting data, AI and users in one system</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-        <div><h5>Professional Skills</h5><p>Coordination, bilingual reports, time</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg></div>
-        <div><h5>Industry Insight</h5><p>Strong metrics ≠ clinical safety</p></div></div>
-    </div>
+    <h3>About the Company</h3>
+    <ul>
+      <li><b>KACST</b> is Saudi Arabia’s national science and technology agency</li>
+      <li>I trained in its <b>Digital Health Institute</b> with 6 other trainees</li>
+      <li>Project: <b>Health Open AI</b> — explains wearable-sensor data using trusted medical sources</li>
+      <li>Runs fully on local machines to keep health data private</li>
+    </ul>
   </section>
-
   <section class="card">
-    <h3 style="background:var(--orange)">Challenges &amp; Solutions</h3>
-    <div class="body">
-      <div class="row"><div class="bub" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 4 2 4H5"/></svg></div>
-        <div><h5>Steep Learning Curve</h5><p><span class="arrow">→</span> Docs, small tests, asked early</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-        <div><h5>Handed-Over System</h5><p><span class="arrow">→</span> Issue log, pinned versions, Git baseline</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
-        <div><h5>Unsafe AI Answers</h5><p><span class="arrow">→</span> Safer prompt and re-tests</p></div></div>
-    </div>
+    <h3>What I Learned</h3>
+    <ul>
+      <li><b>Technical:</b> Python, Java, SPARQL, Git</li>
+      <li><b>AI:</b> RAG, ChromaDB, local LLMs (Ollama)</li>
+      <li><b>Information systems:</b> linking data, AI and users in one system</li>
+      <li><b>Evaluation:</b> hit rate, MRR, answer grading</li>
+      <li><b>Professional:</b> bilingual reports, time management</li>
+      <li><b>Insight:</b> strong metrics ≠ clinical safety</li>
+    </ul>
   </section>
-
-  <section class="card take fix">
-    <div class="body">
-      <div class="t"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>Biggest Takeaway</div>
-      <q>Good AI is about evidence, safety and honesty — not only accuracy. I leave KACST confident and ready for a career in data and AI.</q>
-      <div class="adv"><b>Advice:</b> ask early, document everything, and back every result with evidence.</div>
-    </div>
+  <section class="card">
+    <h3>Challenges &amp; Solutions</h3>
+    <ul>
+      <li><b>Many new tools</b> <span class="ar">→</span> docs, small tests, asked early</li>
+      <li><b>Handed-over system</b> <span class="ar">→</span> issue log and Git baseline</li>
+      <li><b>Unsafe AI answers</b> <span class="ar">→</span> safer prompt and re-tests</li>
+      <li><b>Missing evidence</b> <span class="ar">→</span> reported honestly as “Partial”</li>
+    </ul>
   </section>
 </div>
 
-<!-- RIGHT -->
 <div class="col r">
   <section class="card">
-    <h3 style="background:var(--green)">Key Projects &amp; Responsibilities</h3>
-    <div class="body">
-      <div class="row"><div class="bub" style="background:var(--purple)"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-        <div><h5>Foundations Training</h5><p>Semantic web, ML, NLP</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--blue)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
-        <div><h5>Medical RAG &amp; Local LLM</h5><p>25 trusted sources · 3 teams</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--green)"><svg viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></div>
-        <div><h5>Stabilisation</h5><p>Hit rate 76.7% → 90%</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--orange)"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div><h5>Evaluation &amp; Safety</h5><p>50 AI answers graded</p></div></div>
-      <div class="row"><div class="bub" style="background:var(--navy)"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
-        <div><h5>Final Validation</h5><p>20 test cases · final report</p></div></div>
-    </div>
+    <h3>Key Responsibilities</h3>
+    <ul>
+      <li>Coordinated <b>three trainee teams</b> and weekly reports</li>
+      <li>Built the medical knowledge base from <b>25 trusted sources</b></li>
+      <li>Built the RAG pipeline with a <b>local AI model</b></li>
+      <li>Reproduced and stabilised the full prototype</li>
+      <li>Graded <b>50 AI answers</b> for accuracy and safety</li>
+      <li>Validated <b>20 test cases</b> and wrote the final report</li>
+    </ul>
   </section>
-
   <section class="card">
-    <h3 style="background:var(--navy)">Professional Workplace Ethics</h3>
-    <div class="body eth">
-      <div class="e"><div class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div><h6>Punctuality &amp; Reliability</h6><p>Every weekly deliverable on time</p></div></div>
-      <div class="e"><div class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div><h6>Communication &amp; Teamwork</h6><p>Bilingual reports; coordinated 3 teams</p></div></div>
-      <div class="e"><div class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div><h6>Confidentiality</h6><p>Health data stays on local machines</p></div></div>
-      <div class="e"><div class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div><h6>Integrity</h6><p>Reported limitations honestly</p></div></div>
-    </div>
+    <h3>Workplace Ethics</h3>
+    <ul>
+      <li><b>Reliability:</b> every weekly deliverable on time</li>
+      <li><b>Communication:</b> clear Arabic &amp; English reports</li>
+      <li><b>Confidentiality:</b> health data kept local</li>
+      <li><b>Integrity:</b> reported limitations honestly</li>
+    </ul>
   </section>
-
-  <section class="card">
-    <h3 style="background:var(--blue)">The Impact</h3>
-    <div class="body">
-      <div class="kpis">
-        <div class="kpi" style="background:var(--blue)"><b>95.4%</b><span>activity accuracy</span></div>
-        <div class="kpi" style="background:var(--green)"><b>90%</b><span>retrieval hit rate</span></div>
-        <div class="kpi" style="background:var(--orange)"><b>0.90</b><span>ranking score (MRR)</span></div>
-        <div class="kpi" style="background:var(--purple)"><b>5/5</b><span>bad inputs rejected</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card val fix">
-    <div class="body">
-      <div class="donut">
-        <svg viewBox="0 0 42 42" width="120" height="120" style="transform:rotate(-90deg)">
-          <circle cx="21" cy="21" r="15.9" stroke="rgba(255,255,255,.15)" stroke-width="5"/>
-          <circle cx="21" cy="21" r="15.9" stroke="#00B46C" stroke-width="5" stroke-dasharray="90 10"/>
-          <circle cx="21" cy="21" r="15.9" stroke="#FFB020" stroke-width="5" stroke-dasharray="10 90" stroke-dashoffset="-90"/>
-        </svg>
-        <div class="c"><div><b>18/20</b><span>passed</span></div></div>
-      </div>
-      <div class="leg">
-        <h6>Final Validation</h6>
-        <p><i style="background:#00B46C"></i>18 Pass</p>
-        <p><i style="background:#FFB020"></i>2 Partial</p>
-        <p><i style="background:var(--orange)"></i>0 Fail</p>
-      </div>
-      <div class="thanks">Grateful for the opportunity!</div>
+  <section class="card fix">
+    <h3 class="g">The Impact</h3>
+    <div class="kpis">
+      <div class="kpi"><b>95.4%</b><span>activity accuracy</span></div>
+      <div class="kpi"><b>90%</b><span>retrieval hit rate</span></div>
+      <div class="kpi"><b>0.90</b><span>ranking score (MRR)</span></div>
+      <div class="kpi"><b>5/5</b><span>bad inputs rejected</span></div>
     </div>
   </section>
 </div>
 
+<section class="take">
+  <h3>Biggest Takeaway &amp; Advice</h3>
+  <p>“Good AI is about evidence, safety and honesty — not only accuracy. I leave KACST more confident and ready for a career in data and AI.”</p>
+  <p class="adv"><b>Advice:</b> ask early, document everything, and back every result with evidence.</p>
+</section>
+
 <footer class="foot">
-  <div class="bar"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i></div>
-  <div class="lcg">
-    <div><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>LEARN</div>
-    <div><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>CONTRIBUTE</div>
-    <div><svg viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>GROW</div>
-  </div>
-  <div class="ft">KACST · Digital Health Institute &nbsp;×&nbsp; Al Yamamah University — MIS Co-op 2026</div>
+  <div class="stripe"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i></div>
+  LEARN · CONTRIBUTE · GROW
 </footer>
 </body>
 </html>
