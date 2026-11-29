@@ -7,7 +7,7 @@
 <style>
 /* 850 x 2000 units = 85 x 200 cm roll-up (1 unit = 1 mm) */
 :root{--navy:#0B1A4F;--green:#009456;--green-bg:#E6F5EE;--blue:#0050E0;--orange:#FF4F1A;--purple:#6A0DDB;
---ink:#16203F;--muted:#4A5375;--line:#E1E5EF;--bg:#F4F6FA}
+--ink:#16203F;--sky:#0A86F0;--navy2:#13277A;--muted:#4A5375;--line:#E1E5EF;--bg:#F4F6FA}
 @page{size:850mm 2000mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg)}
@@ -18,7 +18,7 @@ b{font-weight:700}
 .logos img.k{height:92px}.logos img.y{height:116px}
 .logos .sep{width:2px;height:90px;background:var(--line)}
 
-.hero{position:absolute;left:0;top:150px;width:850px;height:220px;background:var(--navy);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero{position:absolute;left:0;top:150px;width:850px;height:220px;background:linear-gradient(115deg,var(--navy) 0%,var(--navy2) 70%,#1B3BA8 100%);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .hero .stripe{position:absolute;left:0;bottom:0;width:100%;height:7px;display:flex}.hero .stripe i{flex:1}
 .hero h1{font-size:68px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .hero .nm{font-size:27px;font-weight:600;margin-top:14px;color:#E8EDFF}
@@ -27,28 +27,29 @@ b{font-weight:700}
 .info{position:absolute;left:30px;top:396px;width:790px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .info .it{background:#fff;border-radius:12px;padding:13px 16px;box-shadow:0 2px 8px rgba(11,26,79,.07)}
 .info h4{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:9px}
-.info h4 i{width:14px;height:14px;border-radius:50%;background:var(--green);flex:none}
+.info h4 i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.info .it{border-top:5px solid var(--c)}
 .info p{font-size:16.5px;color:var(--muted);margin-top:4px;line-height:1.28;padding-left:23px}
 
 .col{position:absolute;top:618px;height:1046px;width:381px;display:flex;flex-direction:column;gap:22px}
 .l{left:30px}.r{left:439px}
 .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(11,26,79,.07);display:flex;flex-direction:column;flex:1 0 auto}
 .card.fix{flex:0 0 auto}
-.card h3{background:var(--navy);color:#fff;text-align:center;font-size:21px;font-weight:700;padding:12px 10px}
+.card h3{background:var(--c);color:#fff;text-align:center;font-size:21px;font-weight:700;padding:12px 10px}
 .card h3.g{background:var(--green)}
 ul{list-style:none;padding:16px 20px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:9px}
 li{position:relative;padding-left:26px;font-size:16.5px;color:#28304F;line-height:1.35}
-li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--green)}
+li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--c)}
 li b{color:var(--navy)}
-li .ar{color:var(--green);font-weight:800}
+li .ar{color:var(--c);font-weight:800}
 
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
-.kpi{background:var(--green-bg);border-radius:10px;text-align:center;padding:12px 6px 10px}
-.kpi b{display:block;font-size:36px;font-weight:800;color:var(--green);line-height:1;letter-spacing:-.01em}
-.kpi span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.2;font-weight:600}
+.kpi{background:var(--c);border-radius:10px;text-align:center;padding:12px 6px 10px}
+.kpi b{display:block;font-size:36px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.01em}
+.kpi span{display:block;font-size:13.5px;color:#fff;margin-top:6px;line-height:1.2;font-weight:600}
 
-.take{position:absolute;left:30px;top:1686px;width:790px;height:184px;background:var(--navy);border-radius:12px;color:#fff;padding:22px 30px}
-.take h3{font-size:24px;font-weight:700}
+.take{position:absolute;left:30px;top:1686px;width:790px;height:184px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:12px;color:#fff;padding:22px 30px}
+.take h3{font-size:24px;font-weight:800;color:#FFC24D}
 .take p{font-size:18px;line-height:1.45;color:#E6EBFA;margin-top:10px}
 .take p.adv{font-size:16.5px;color:#C3CDEB;margin-top:8px}
 .take p.adv b{color:#fff}
@@ -73,16 +74,16 @@ li .ar{color:var(--green);font-weight:800}
 </header>
 
 <section class="info">
-  <div class="it"><h4><i></i>Company</h4><p>KACST – Digital Health Institute</p></div>
-  <div class="it"><h4><i></i>Position</h4><p>Co-op Student · Project Coordinator</p></div>
-  <div class="it"><h4><i></i>Major</h4><p>MIS · Al Yamamah University</p></div>
-  <div class="it"><h4><i></i>Duration</h4><p>28 Jun – Dec 2026<br>(6 months)</p></div>
-  <div class="it"><h4><i></i>Location</h4><p>Riyadh, Saudi Arabia</p></div>
-  <div class="it"><h4><i></i>Supervisor</h4><p>Dr. Abdullah Almuhaimeed</p></div>
+  <div class="it" style="--c:var(--blue)"><h4><i></i>Company</h4><p>KACST – Digital Health Institute</p></div>
+  <div class="it" style="--c:var(--green)"><h4><i></i>Position</h4><p>Co-op Student · Project Coordinator</p></div>
+  <div class="it" style="--c:var(--sky)"><h4><i></i>Major</h4><p>MIS · Al Yamamah University</p></div>
+  <div class="it" style="--c:var(--orange)"><h4><i></i>Duration</h4><p>28 Jun – Dec 2026<br>(6 months)</p></div>
+  <div class="it" style="--c:var(--purple)"><h4><i></i>Location</h4><p>Riyadh, Saudi Arabia</p></div>
+  <div class="it" style="--c:var(--navy)"><h4><i></i>Supervisor</h4><p>Dr. Abdullah Almuhaimeed</p></div>
 </section>
 
 <div class="col l">
-  <section class="card">
+  <section class="card" style="--c:var(--blue)">
     <h3>About the Company</h3>
     <ul>
       <li><b>KACST</b> is Saudi Arabia’s national science and technology agency</li>
@@ -91,7 +92,7 @@ li .ar{color:var(--green);font-weight:800}
       <li>Runs fully on local machines to keep health data private</li>
     </ul>
   </section>
-  <section class="card">
+  <section class="card" style="--c:var(--purple)">
     <h3>What I Learned</h3>
     <ul>
       <li><b>Technical:</b> Python, Java, SPARQL, Git</li>
@@ -102,7 +103,7 @@ li .ar{color:var(--green);font-weight:800}
       <li><b>Insight:</b> strong metrics ≠ clinical safety</li>
     </ul>
   </section>
-  <section class="card">
+  <section class="card" style="--c:var(--orange)">
     <h3>Challenges &amp; Solutions</h3>
     <ul>
       <li><b>Many new tools</b> <span class="ar">→</span> docs, small tests, asked early</li>
@@ -114,7 +115,7 @@ li .ar{color:var(--green);font-weight:800}
 </div>
 
 <div class="col r">
-  <section class="card">
+  <section class="card" style="--c:var(--green)">
     <h3>Key Responsibilities</h3>
     <ul>
       <li>Coordinated <b>three trainee teams</b> and weekly reports</li>
@@ -125,7 +126,7 @@ li .ar{color:var(--green);font-weight:800}
       <li>Validated <b>20 test cases</b> and wrote the final report</li>
     </ul>
   </section>
-  <section class="card">
+  <section class="card" style="--c:var(--navy)">
     <h3>Workplace Ethics</h3>
     <ul>
       <li><b>Reliability:</b> every weekly deliverable on time</li>
@@ -134,13 +135,13 @@ li .ar{color:var(--green);font-weight:800}
       <li><b>Integrity:</b> reported limitations honestly</li>
     </ul>
   </section>
-  <section class="card fix">
-    <h3 class="g">The Impact</h3>
+  <section class="card fix" style="--c:var(--blue)">
+    <h3>The Impact</h3>
     <div class="kpis">
-      <div class="kpi"><b>95.4%</b><span>activity accuracy</span></div>
-      <div class="kpi"><b>90%</b><span>retrieval hit rate</span></div>
-      <div class="kpi"><b>0.90</b><span>ranking score (MRR)</span></div>
-      <div class="kpi"><b>5/5</b><span>bad inputs rejected</span></div>
+      <div class="kpi" style="--c:var(--blue)"><b>95.4%</b><span>activity accuracy</span></div>
+      <div class="kpi" style="--c:var(--green)"><b>90%</b><span>retrieval hit rate</span></div>
+      <div class="kpi" style="--c:var(--orange)"><b>0.90</b><span>ranking score (MRR)</span></div>
+      <div class="kpi" style="--c:var(--purple)"><b>5/5</b><span>bad inputs rejected</span></div>
     </div>
   </section>
 </div>
