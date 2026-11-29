@@ -56,6 +56,11 @@ li .ar{color:var(--c);font-weight:800}
 
 .foot{position:absolute;left:0;top:1894px;width:850px;height:62px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;letter-spacing:.06em}
 .foot .stripe{position:absolute;left:0;top:0;width:100%;height:6px;display:flex}.foot .stripe i{flex:1}
+.hero .tl{font-size:22px;color:#DCE6FF;margin-top:10px;display:flex;gap:14px;align-items:center}
+.hero .tl i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7}
+.card h3{white-space:nowrap}
+.kpis{grid-template-columns:repeat(4,1fr)!important;gap:7px!important;padding:0 14px 14px!important}
+.kpi b{font-size:22px!important;white-space:nowrap}.kpi span{font-size:12px!important}
 </style>
 </head>
 <body>
@@ -68,6 +73,7 @@ li .ar{color:var(--c);font-weight:800}
 
 <header class="hero">
   <h1>My Co-op Experience</h1>
+  <div class="tl">Learning <i></i> Contributing <i></i> Growing</div>
   <div class="nm">Jenan Emad Al Shaya</div>
   <div class="mj">Management Information Systems</div>
   <div class="stripe"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i></div>
@@ -84,71 +90,72 @@ li .ar{color:var(--c);font-weight:800}
 
 <div class="col l">
   <section class="card" style="--c:var(--blue)">
-    <h3>About the Company</h3>
+    <h3>About the Company &amp; Role</h3>
     <ul>
-      <li><b>KACST</b> is Saudi Arabia’s national science and technology agency</li>
-      <li>I trained in its <b>Digital Health Institute</b> with 6 other trainees</li>
-      <li>Project: <b>Health Open AI</b> — explains wearable-sensor data using trusted medical sources</li>
-      <li>Runs fully on local machines to keep health data private</li>
+      <li><b>KACST</b> is Saudi Arabia’s national science and technology agency.</li>
+      <li>As a co-op student in its <b>Digital Health Institute</b>, I helped build and evaluate <b>Health Open AI</b>.</li>
+      <li>It explains wearable-sensor data using trusted medical sources, running on local machines.</li>
     </ul>
   </section>
   <section class="card" style="--c:var(--purple)">
     <h3>What I Learned</h3>
     <ul>
-      <li><b>Technical:</b> Python, Java, SPARQL, Git</li>
-      <li><b>AI:</b> RAG, ChromaDB, local LLMs (Ollama)</li>
-      <li><b>Information systems:</b> linking data, AI and users in one system</li>
-      <li><b>Evaluation:</b> hit rate, MRR, answer grading</li>
-      <li><b>Professional:</b> bilingual reports, time management</li>
-      <li><b>Insight:</b> strong metrics ≠ clinical safety</li>
+      <li><b>Technical Skills</b><br>Python, Java, SPARQL, Git, RAG, ChromaDB, local LLMs</li>
+      <li><b>Professional Skills</b><br>Bilingual reports, coordination, time management</li>
+      <li><b>Personal Growth</b><br>Confidence and ownership of a full system</li>
+      <li><b>Industry Insight</b><br>How a national research lab builds safe AI</li>
     </ul>
   </section>
   <section class="card" style="--c:var(--orange)">
-    <h3>Challenges &amp; Solutions</h3>
+    <h3 style="font-size:18.5px;padding:13px 6px">Challenges &amp; How I Overcame Them</h3>
     <ul>
-      <li><b>Many new tools</b> <span class="ar">→</span> docs, small tests, asked early</li>
-      <li><b>Handed-over system</b> <span class="ar">→</span> issue log and Git baseline</li>
-      <li><b>Unsafe AI answers</b> <span class="ar">→</span> safer prompt and re-tests</li>
-      <li><b>Missing evidence</b> <span class="ar">→</span> reported honestly as “Partial”</li>
+      <li><b>Steep Learning Curve</b><br><span class="ar">→</span> Read docs, built small tests, asked early</li>
+      <li><b>Reproducing a Handed-Over System</b><br><span class="ar">→</span> Issue log, pinned versions, Git baseline</li>
+      <li><b>False Emergency Warnings</b><br><span class="ar">→</span> Refined the safety prompt and re-tested</li>
     </ul>
   </section>
 </div>
 
 <div class="col r">
   <section class="card" style="--c:var(--green)">
-    <h3>Key Responsibilities</h3>
+    <h3>Key Projects &amp; Responsibilities</h3>
     <ul>
-      <li>Coordinated <b>three trainee teams</b> and weekly reports</li>
-      <li>Built the medical knowledge base from <b>25 trusted sources</b></li>
-      <li>Built the RAG pipeline with a <b>local AI model</b></li>
-      <li>Reproduced and stabilised the full prototype</li>
-      <li>Graded <b>50 AI answers</b> for accuracy and safety</li>
-      <li>Validated <b>20 test cases</b> and wrote the final report</li>
+      <li><b>Medical RAG &amp; Local LLM</b><br>25 trusted sources with a local AI model</li>
+      <li><b>Process Improvement</b><br>Retrieval hit rate raised from 76.7% to 90%</li>
+      <li><b>Team Coordination</b><br>Coordinated three trainee teams</li>
+      <li><b>Final Validation &amp; Documentation</b><br>20 test cases and the final technical report</li>
     </ul>
   </section>
   <section class="card" style="--c:var(--navy)">
-    <h3>Workplace Ethics</h3>
+    <h3>Professional Workplace Ethics</h3>
     <ul>
-      <li><b>Reliability:</b> every weekly deliverable on time</li>
-      <li><b>Communication:</b> clear Arabic &amp; English reports</li>
+      <li><b>Punctuality &amp; Reliability:</b> met every weekly deadline</li>
+      <li><b>Communication:</b> clear bilingual reports</li>
+      <li><b>Teamwork:</b> supported three teams</li>
       <li><b>Confidentiality:</b> health data kept local</li>
-      <li><b>Integrity:</b> reported limitations honestly</li>
+      <li><b>Professional Conduct:</b> honest about limitations</li>
     </ul>
   </section>
-  <section class="card fix" style="--c:var(--blue)">
+  <section class="card" style="--c:var(--blue)">
     <h3>The Impact</h3>
+    <ul class="imp">
+      <li><b>Contributed to Real Projects</b><br>A more reliable, tested prototype</li>
+      <li><b>Gained Valuable Experience</b><br>18 of 20 test cases passed</li>
+      <li><b>Expanded My Network</b><br>KACST researchers and 6 trainees</li>
+      <li><b>Prepared for My Future</b><br>Confirmed my path in data and AI</li>
+    </ul>
     <div class="kpis">
-      <div class="kpi" style="--c:var(--blue)"><b>95.4%</b><span>activity accuracy</span></div>
-      <div class="kpi" style="--c:var(--green)"><b>90%</b><span>retrieval hit rate</span></div>
-      <div class="kpi" style="--c:var(--orange)"><b>0.90</b><span>ranking score (MRR)</span></div>
+      <div class="kpi" style="--c:var(--blue)"><b>95.4%</b><span>accuracy</span></div>
+      <div class="kpi" style="--c:var(--green)"><b>90%</b><span>hit rate</span></div>
+      <div class="kpi" style="--c:var(--orange)"><b>18/20</b><span>tests passed</span></div>
       <div class="kpi" style="--c:var(--purple)"><b>5/5</b><span>bad inputs rejected</span></div>
     </div>
   </section>
 </div>
 
 <section class="take">
-  <h3>Biggest Takeaway &amp; Advice</h3>
-  <p>“Good AI is about evidence, safety and honesty — not only accuracy. I leave KACST more confident and ready for a career in data and AI.”</p>
+  <h3>Biggest Takeaways</h3>
+  <p>“My co-op taught me that success isn’t just about technical skills — it’s also about professionalism, teamwork and honest evaluation. I’m more confident, more prepared, and excited for what’s next!”</p>
   <p class="adv"><b>Advice:</b> ask early, document everything, and back every result with evidence.</p>
 </section>
 
