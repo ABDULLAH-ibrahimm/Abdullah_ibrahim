@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Sidr Bakery for orders, custom cakes and catering.">
+  <title>Contact | Sidr Bakery</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Sidr Bakery home">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span>Sidr <strong>Bakery</strong></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-page="home">Home</a></li>
+          <li><a href="about.html" data-page="about">About Us</a></li>
+          <li><a href="products.html" data-page="products">Products</a></li>
+          <li><a href="contact.html" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.6 3H21l-2 8H7.2L4.3 2H1v2h2.7z"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Questions, custom orders or feedback – we usually reply within one hour.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="section">
+      <div class="container contact-grid">
+        <form class="contact-form" id="contactForm" novalidate>
+          <h2>Send Us a Message</h2>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name">
+            <small class="error-msg" id="nameError"></small>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <small class="error-msg" id="emailError"></small>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="9XXXXXXX" autocomplete="tel">
+            <small class="error-msg" id="phoneError"></small>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">-- Select a subject --</option>
+              <option value="order">Product order</option>
+              <option value="cake">Custom cake</option>
+              <option value="catering">Catering</option>
+              <option value="feedback">Feedback</option>
+            </select>
+            <small class="error-msg" id="subjectError"></small>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Write your message (at least 20 characters)"></textarea>
+            <div class="form-hint"><small class="error-msg" id="messageError"></small><small id="charCount">0 / 500</small></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <div class="form-success" id="formSuccess" role="alert" hidden></div>
+        </form>
+
+        <aside class="contact-info">
+          <h2>Visit Us</h2>
+          <ul class="info-list">
+            <li><strong>Address:</strong> Way 3519, Al Khuwair, Muscat, Sultanate of Oman</li>
+            <li><strong>Phone:</strong> <a href="tel:+96800000000">+968 0000 0000</a></li>
+            <li><strong>Email:</strong> <a href="mailto:hello@sidrbakery.example">hello@sidrbakery.example</a></li>
+            <li><strong>Hours:</strong> Sat – Thu 6 AM – 10 PM, Fri 2 PM – 10 PM</li>
+          </ul>
+          <div class="map-placeholder" role="img" aria-label="Map showing Sidr Bakery location in Al Khuwair">
+            <span>📍 Al Khuwair, Muscat</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Sidr Bakery</h3>
+        <p>Fresh Omani and international baked goods, made every morning in Al Khuwair, Muscat.</p>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <p>Saturday – Thursday: 6:00 AM – 10:00 PM<br>Friday: 2:00 PM – 10:00 PM</p>
+        <p class="status-badge" id="openStatus">Checking…</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Our Products</a></li>
+          <li><a href="contact.html">Contact &amp; Orders</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> Sidr Bakery. Internet Programming (503416) group project – OCMT.</p>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <p class="cart-empty" id="cartEmpty">Your cart is empty. Add something tasty!</p>
+    <div class="cart-footer">
+      <p class="cart-total">Total: <strong id="cartTotal">0.000 OMR</strong></p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Place Order</button>
+      <button class="btn btn-ghost btn-block" id="clearCartBtn">Clear Cart</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
