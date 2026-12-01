@@ -5,27 +5,27 @@
  */
 require_once __DIR__ . '/includes/db.php';
 
-$promotions = db_query('SELECT id, start_date, end_date FROM Promotion ORDER BY start_date');
+$promotions = query_all('SELECT promotion_ID, `from`, `to` FROM Promotion ORDER BY `from`');
 
 $promoId = get_id('promo');
-$ids = array_map('intval', array_column($promotions, 'id'));
+$ids = array_map('intval', array_column($promotions, 'promotion_ID'));
 if ($promoId === null || !in_array($promoId, $ids, true)) {
     $promoId = $ids[0] ?? 0;
 }
 
-$items = db_query(
-    'SELECT pi.description, pi.image, p.id AS product_id, p.name AS product_name
+$items = query_all(
+    'SELECT pi.description, pi.image, p.product_ID, p.name AS product_name
        FROM Promotion_Item pi
-       JOIN Product p ON p.id = pi.product_id
-      WHERE pi.promotion_id = ?
-      ORDER BY pi.id',
+       JOIN Product p ON p.product_ID = pi.product_id
+      WHERE pi.promotion_ID = ?
+      ORDER BY pi.Item_no',
     'i',
     [$promoId]
 );
 
 function promo_label(array $promo): string
 {
-    return date('j M', strtotime($promo['start_date'])) . ' – ' . date('j M Y', strtotime($promo['end_date']));
+    return date('j M', strtotime($promo['from'])) . ' – ' . date('j M Y', strtotime($promo['to']));
 }
 
 $pageTitle = 'Discounts';
@@ -40,8 +40,8 @@ require __DIR__ . '/includes/header.php';
 
 <div class="tabs">
     <?php foreach ($promotions as $promo): ?>
-        <a href="discount.php?promo=<?= (int) $promo['id'] ?>"
-           class="<?= (int) $promo['id'] === $promoId ? 'active' : '' ?>"><?= e(promo_label($promo)) ?></a>
+        <a href="discount.php?promo=<?= (int) $promo['promotion_ID'] ?>"
+           class="<?= (int) $promo['promotion_ID'] === $promoId ? 'active' : '' ?>"><?= e(promo_label($promo)) ?></a>
     <?php endforeach; ?>
 </div>
 
@@ -50,7 +50,7 @@ require __DIR__ . '/includes/header.php';
 <?php else: ?>
     <div class="grid">
         <?php foreach ($items as $item): ?>
-            <a class="tile promo" href="product.php?id=<?= (int) $item['product_id'] ?>">
+            <a class="tile promo" href="product.php?id=<?= (int) $item['product_ID'] ?>">
                 <img src="<?= e($item['image']) ?>" alt="">
                 <h3><?= e($item['description']) ?></h3>
                 <span><?= e($item['product_name']) ?></span>

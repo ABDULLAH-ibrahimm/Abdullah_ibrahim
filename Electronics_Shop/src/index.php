@@ -8,18 +8,18 @@ require_once __DIR__ . '/includes/db.php';
 $pageTitle = 'Home';
 $activeNav = 'home';
 
-$tiles = db_query(
-    'SELECT c.id, c.name, c.image, COUNT(p.id) AS total
+$tiles = query_all(
+    'SELECT c.category_ID, c.name, c.image, COUNT(p.product_ID) AS total
        FROM Category c
-       LEFT JOIN Product p ON p.category_id = c.id
-      GROUP BY c.id, c.name, c.image
-      ORDER BY c.id'
+       LEFT JOIN Product p ON p.category_ID = c.category_ID
+      GROUP BY c.category_ID, c.name, c.image
+      ORDER BY c.category_ID'
 );
 
-$topProducts = db_query(
-    'SELECT id, name, description, price, sold, rating, image
+$topProducts = query_all(
+    'SELECT product_ID, name, description, price, sold, rating, image
        FROM Product
-      ORDER BY rating DESC, id ASC
+      ORDER BY rating DESC, product_ID ASC
       LIMIT 4'
 );
 
@@ -36,7 +36,7 @@ require __DIR__ . '/includes/header.php';
 <h2 class="section-title">Shop by category</h2>
 <div class="grid">
     <?php foreach ($tiles as $tile): ?>
-        <a class="tile" href="category.php?id=<?= (int) $tile['id'] ?>">
+        <a class="tile" href="category.php?id=<?= (int) $tile['category_ID'] ?>">
             <img src="<?= e($tile['image']) ?>" alt="<?= e($tile['name']) ?>">
             <h3><?= e($tile['name']) ?></h3>
             <span><?= (int) $tile['total'] ?> products</span>

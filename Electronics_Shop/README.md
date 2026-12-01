@@ -55,5 +55,6 @@ To reset the database: `docker compose down -v` then `up` again.
 - Invalid IDs show a friendly 404 page.
 
 ## Images
-The images in `src/Images/` are generated placeholders. To use the original course images,
-replace the files keeping the same names (`product_1.jpg` … `product_15.jpg`, `category_*.jpg`, `promo_*.jpg`, `logo.png`, `banner.jpg`).
+The images in `src/Images/` were recovered from the screenshots in the project report
+(product photos, category tiles, promotion cards, logo and user icon). To use higher-quality
+originals, replace the files keeping the same names.

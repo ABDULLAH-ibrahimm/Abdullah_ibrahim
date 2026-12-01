@@ -7,23 +7,23 @@ require_once __DIR__ . '/includes/db.php';
 
 $id = get_id();
 $category = $id === null ? null
-    : db_query_one('SELECT id, name, image FROM Category WHERE id = ?', 'i', [$id]);
+    : query_one('SELECT category_ID, name, image FROM Category WHERE category_ID = ?', 'i', [$id]);
 
 if ($category === null) {
     not_found('Category not found', 'The category you are looking for does not exist.');
 }
 
-$products = db_query(
-    'SELECT id, name, description, price, sold, rating, image
+$products = query_all(
+    'SELECT product_ID, name, description, price, sold, rating, image
        FROM Product
-      WHERE category_id = ?
-      ORDER BY id',
+      WHERE category_ID = ?
+      ORDER BY product_ID',
     'i',
-    [$category['id']]
+    [$category['category_ID']]
 );
 
 $pageTitle = $category['name'];
-$activeNav = 'cat' . $category['id'];
+$activeNav = 'cat' . $category['category_ID'];
 require __DIR__ . '/includes/header.php';
 ?>
 <nav class="breadcrumb" aria-label="Breadcrumb">

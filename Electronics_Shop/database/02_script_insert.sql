@@ -11,13 +11,13 @@ SET NAMES utf8mb4;
 USE `Ecommerce`;
 
 -- Category (3) --------------------------------------------------------
-INSERT INTO `Category` (`id`, `name`, `image`) VALUES
+INSERT INTO `Category` (`category_ID`, `name`, `image`) VALUES
 (1, 'Computers', 'Images/category_computers.jpg'),
 (2, 'Mobiles',   'Images/category_mobiles.jpg'),
 (3, 'Games',     'Images/category_games.jpg');
 
 -- Product (15) --------------------------------------------------------
-INSERT INTO `Product` (`id`, `name`, `description`, `price`, `sold`, `rating`, `image`, `category_id`) VALUES
+INSERT INTO `Product` (`product_ID`, `name`, `description`, `price`, `sold`, `rating`, `image`, `category_ID`) VALUES
 -- Computers
 (1,  'HP Laptop 15-dw3034nx',
      '15.6" HD, Intel Core i3-1125G4 11th Gen, 4GB RAM, 256GB SSD, Intel UHD Graphics, FreeDOS, AR-EN',
@@ -39,7 +39,7 @@ INSERT INTO `Product` (`id`, `name`, `description`, `price`, `sold`, `rating`, `
      2588.00, 2399.00, 4, 'Images/product_6.jpg', 1),
 -- Mobiles (added)
 (7,  'Samsung Galaxy A54 5G',
-     '6.4" Super AMOLED 120Hz, 50MP Triple Camera, 5000mAh Battery, 8GB RAM, 256GB Storage, Awesome Lime',
+     '6.4" Super AMOLED 120Hz, 50MP Triple Camera, 5000mAh Battery, 8GB RAM, 256GB Storage, Awesome Violet',
      1899.00, 1750.00, 5, 'Images/product_7.jpg', 2),
 (8,  'Apple iPhone 14',
      '6.1" Super Retina XDR Display, 12MP Dual Camera, A15 Bionic Chip, 128GB Storage, Midnight Black',
@@ -67,17 +67,18 @@ INSERT INTO `Product` (`id`, `name`, `description`, `price`, `sold`, `rating`, `
      '17.3" FHD 144Hz, Intel Core i7-12650H, NVIDIA RTX 3060, 16GB RAM, 1TB NVMe SSD, Windows 11 Home',
      3499.00, 3199.00, 4, 'Images/product_15.jpg', 3);
 
--- image (6) : extra gallery images ------------------------------------
-INSERT INTO `image` (`id`, `url`, `product_id`) VALUES
-(1, 'Images/product_1_b.jpg', 1),
-(2, 'Images/product_1_c.jpg', 1),
-(3, 'Images/product_2_b.jpg', 2),
-(4, 'Images/product_2_c.jpg', 2),
-(5, 'Images/product_5_b.jpg', 5),
-(6, 'Images/product_6_b.jpg', 6);
+-- image (6) : extra gallery images --------------------------------
+-- (the three gaming laptops share the same photo set: front, tent and back)
+INSERT INTO `image` (`image_ID`, `name`, `product_id`) VALUES
+(1, 'Images/product_14.jpg', 13),
+(2, 'Images/product_15.jpg', 13),
+(3, 'Images/product_13.jpg', 14),
+(4, 'Images/product_15.jpg', 14),
+(5, 'Images/product_13.jpg', 15),
+(6, 'Images/product_14.jpg', 15);
 
 -- Specification (8) ---------------------------------------------------
-INSERT INTO `Specification` (`id`, `name`) VALUES
+INSERT INTO `Specification` (`specification_ID`, `name`) VALUES
 (1, 'Brand'),
 (2, 'Model name'),
 (3, 'Screen size'),
@@ -88,7 +89,7 @@ INSERT INTO `Specification` (`id`, `name`) VALUES
 (8, 'Operating system');
 
 -- Product_Specification (8) : product 1 (corrected, was Lenovo) --------
-INSERT INTO `Product_Specification` (`product_id`, `specification_id`, `value`) VALUES
+INSERT INTO `Product_Specification` (`product_ID`, `specification_ID`, `specification_value`) VALUES
 (1, 1, 'HP'),
 (1, 2, '15-dw3034nx'),
 (1, 3, '15.6 Inches'),
@@ -99,19 +100,19 @@ INSERT INTO `Product_Specification` (`product_id`, `specification_id`, `value`) 
 (1, 8, 'FreeDOS');
 
 -- Promotion (2) -------------------------------------------------------
-INSERT INTO `Promotion` (`id`, `start_date`, `end_date`) VALUES
+INSERT INTO `Promotion` (`promotion_ID`, `from`, `to`) VALUES
 (1, '2023-07-01', '2023-07-08'),
 (2, '2023-07-09', '2023-07-15');
 
 -- Promotion_Item (10) : 8 in promotion 1, 2 in promotion 2 -------------
-INSERT INTO `Promotion_Item` (`id`, `promotion_id`, `product_id`, `description`, `image`) VALUES
-(1,  1, 1, '60% Discount for all products',   'Images/promo_1.jpg'),
-(2,  1, 2, '30% Discount for this category',  'Images/promo_2.jpg'),
-(3,  1, 3, '20% Discount for this category',  'Images/promo_3.jpg'),
-(4,  1, 4, '20% Discount for this category',  'Images/promo_4.jpg'),
-(5,  1, 5, '60% Discount for all products',   'Images/promo_5.jpg'),
-(6,  1, 6, '30% Discount for this category',  'Images/promo_6.jpg'),
-(7,  1, 1, '20% Discount for this category',  'Images/promo_7.jpg'),
-(8,  1, 3, '20% Discount for this category',  'Images/promo_8.jpg'),
-(9,  2, 7, '15% Discount on Samsung mobiles', 'Images/promo_9.jpg'),
-(10, 2, 13,'10% Discount on gaming laptops',  'Images/promo_10.jpg');
+INSERT INTO `Promotion_Item` (`promotion_ID`, `Item_no`, `product_id`, `description`, `image`) VALUES
+(1, 1, 1,  '60% Discount for all products',  'Images/promo_1.jpg'),
+(1, 2, 2,  '30% Discount for this category', 'Images/promo_2.jpg'),
+(1, 3, 3,  '20% Discount for this category', 'Images/promo_3.jpg'),
+(1, 4, 4,  '20% Discount for this category', 'Images/promo_4.jpg'),
+(1, 5, 5,  '60% Discount for all products',  'Images/promo_5.jpg'),
+(1, 6, 6,  '30% Discount for this category', 'Images/promo_6.jpg'),
+(1, 7, 1,  '20% Discount for this category', 'Images/promo_7.jpg'),
+(1, 8, 3,  '20% Discount for this category', 'Images/promo_8.jpg'),
+(2, 1, 7,  '30% Discount for this category', 'Images/promo_2.jpg'),
+(2, 2, 13, '20% Discount for this category', 'Images/promo_1.jpg');

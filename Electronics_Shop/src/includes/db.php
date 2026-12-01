@@ -28,23 +28,22 @@ function db(): mysqli
  * Runs a prepared statement and returns all rows as associative arrays.
  * $types follows mysqli bind_param: i = integer, s = string, d = double.
  */
-function db_query(string $sql, string $types = '', array $params = []): array
+function query_all(string $sql, string $types = '', array $params = []): array
 {
     $stmt = db()->prepare($sql);
     if ($types !== '') {
         $stmt->bind_param($types, ...$params);
     }
     $stmt->execute();
-    $result = $stmt->get_result();
-    $rows = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+    $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     $stmt->close();
     return $rows;
 }
 
 /** Returns the first row or null. */
-function db_query_one(string $sql, string $types = '', array $params = []): ?array
+function query_one(string $sql, string $types = '', array $params = []): ?array
 {
-    $rows = db_query($sql, $types, $params);
+    $rows = query_all($sql, $types, $params);
     return $rows[0] ?? null;
 }
 
@@ -52,10 +51,10 @@ function db_query_one(string $sql, string $types = '', array $params = []): ?arr
  *  Helpers
  * ---------------------------------------------------------------- */
 
-/** Escape output (prevents cross-site scripting). */
+// Escapes text for output (XSS prevention)
 function e($value): string
 {
-    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
 /** Reads a positive integer id from the query string, or null. */

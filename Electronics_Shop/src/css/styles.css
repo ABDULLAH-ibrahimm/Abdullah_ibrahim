@@ -124,7 +124,8 @@ h1, h2, h3 { color: var(--navy); margin: 0 0 .5em; line-height: 1.25; }
 .tile:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
 .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
 .tile h3 { font-size: 1.25rem; margin-bottom: 2px; }
-.tile.promo img { aspect-ratio: 1 / 1; }
+.tile.promo img { aspect-ratio: auto; height: 240px; width: auto; max-width: 100%; margin: 0 auto 10px;
+                  object-fit: contain; border-radius: 0; }
 .tile.promo h3 { font-size: 1rem; }
 .tile span { font-size: .9rem; }
 
@@ -168,23 +169,18 @@ h1, h2, h3 { color: var(--navy); margin: 0 0 .5em; line-height: 1.25; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 800px) {
-    .topbar { flex-wrap: wrap; }
-    .search { order: 3; flex-basis: 100%; }
+    .topbar { flex-wrap: wrap; row-gap: 8px; }
+    .brand { flex-basis: 100%; }
     .top-actions { margin-inline-start: auto; }
+    .search { order: 3; flex-basis: 100%; }
     .product { grid-template-columns: 1fr; }
     .menu ul { flex-wrap: nowrap; overflow-x: auto; }
-    .menu a { padding: 10px 12px; white-space: nowrap; }
+    .menu a { white-space: nowrap; }
 }
 
 @media (max-width: 480px) {
-    .brand span { font-size: 1rem; }
-    .signin span { display: none; }
     .hero { padding: 32px 18px; }
     .hero h1 { font-size: 1.5rem; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .card-img { height: 130px; }
-    .card-body { padding: 10px; }
-    .card-body .desc { -webkit-line-clamp: 2; }
-    .price strong { font-size: 1rem; }
-    .tile h3 { font-size: 1rem; }
+    .grid { grid-template-columns: 1fr; }
+    .page-head h1 { font-size: 2rem; }
 }

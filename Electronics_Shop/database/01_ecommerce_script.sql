@@ -13,99 +13,92 @@ USE `Ecommerce`;
 -- Category
 -- ---------------------------------------------------------------------
 CREATE TABLE `Category` (
-  `id`    INT          NOT NULL AUTO_INCREMENT,
-  `name`  VARCHAR(45)  NOT NULL,
-  `image` VARCHAR(255) NULL,
-  PRIMARY KEY (`id`)
+  `category_ID` INT          NOT NULL AUTO_INCREMENT,
+  `name`        VARCHAR(45)  NOT NULL,
+  `image`       VARCHAR(255) NULL,
+  PRIMARY KEY (`category_ID`)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Product  (price = original price, sold = sale price, rating out of 5)
 -- ---------------------------------------------------------------------
 CREATE TABLE `Product` (
-  `id`          INT           NOT NULL AUTO_INCREMENT,
+  `product_ID`  INT           NOT NULL AUTO_INCREMENT,
+  `category_ID` INT           NOT NULL,
   `name`        VARCHAR(100)  NOT NULL,
   `description` VARCHAR(500)  NULL,
   `price`       DECIMAL(10,2) NOT NULL,
   `sold`        DECIMAL(10,2) NULL,
   `rating`      TINYINT       NOT NULL DEFAULT 0,
   `image`       VARCHAR(255)  NULL,
-  `category_id` INT           NOT NULL,
-  PRIMARY KEY (`id`),
-  INDEX `fk_Product_Category_idx` (`category_id`),
+  PRIMARY KEY (`product_ID`),
+  INDEX `fk_Product_Category_idx` (`category_ID`),
   CONSTRAINT `fk_Product_Category`
-    FOREIGN KEY (`category_id`) REFERENCES `Category` (`id`)
-    ON DELETE NO ACTION ON UPDATE NO ACTION
+    FOREIGN KEY (`category_ID`) REFERENCES `Category` (`category_ID`)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
--- image  (extra gallery images for a product)
+-- image  (extra gallery images of a product)
 -- ---------------------------------------------------------------------
 CREATE TABLE `image` (
-  `id`         INT          NOT NULL AUTO_INCREMENT,
-  `url`        VARCHAR(255) NOT NULL,
+  `image_ID`   INT          NOT NULL AUTO_INCREMENT,
+  `name`       VARCHAR(255) NOT NULL,
   `product_id` INT          NOT NULL,
-  PRIMARY KEY (`id`),
+  PRIMARY KEY (`image_ID`),
   INDEX `fk_image_Product_idx` (`product_id`),
   CONSTRAINT `fk_image_Product`
-    FOREIGN KEY (`product_id`) REFERENCES `Product` (`id`)
-    ON DELETE NO ACTION ON UPDATE NO ACTION
+    FOREIGN KEY (`product_id`) REFERENCES `Product` (`product_ID`)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
--- Specification  (names: Brand, Model name, Screen size ...)
+-- Specification
 -- ---------------------------------------------------------------------
 CREATE TABLE `Specification` (
-  `id`   INT         NOT NULL AUTO_INCREMENT,
-  `name` VARCHAR(60) NOT NULL,
-  PRIMARY KEY (`id`)
+  `specification_ID` INT         NOT NULL AUTO_INCREMENT,
+  `name`             VARCHAR(60) NOT NULL,
+  PRIMARY KEY (`specification_ID`)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
--- Product_Specification  (M:N Product <-> Specification + value)
+-- Product_Specification  (M:N Product <-> Specification)
 -- ---------------------------------------------------------------------
 CREATE TABLE `Product_Specification` (
-  `product_id`       INT          NOT NULL,
-  `specification_id` INT          NOT NULL,
-  `value`            VARCHAR(100) NOT NULL,
-  PRIMARY KEY (`product_id`, `specification_id`),
-  INDEX `fk_PS_Specification_idx` (`specification_id`),
+  `product_ID`          INT          NOT NULL,
+  `specification_ID`    INT          NOT NULL,
+  `specification_value` VARCHAR(100) NOT NULL,
+  PRIMARY KEY (`product_ID`, `specification_ID`),
+  INDEX `fk_PS_Specification_idx` (`specification_ID`),
   CONSTRAINT `fk_PS_Product`
-    FOREIGN KEY (`product_id`) REFERENCES `Product` (`id`)
-    ON DELETE NO ACTION ON UPDATE NO ACTION,
+    FOREIGN KEY (`product_ID`) REFERENCES `Product` (`product_ID`),
   CONSTRAINT `fk_PS_Specification`
-    FOREIGN KEY (`specification_id`) REFERENCES `Specification` (`id`)
-    ON DELETE NO ACTION ON UPDATE NO ACTION
+    FOREIGN KEY (`specification_ID`) REFERENCES `Specification` (`specification_ID`)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Promotion
 -- ---------------------------------------------------------------------
 CREATE TABLE `Promotion` (
-  `id`         INT  NOT NULL AUTO_INCREMENT,
-  `start_date` DATE NOT NULL,
-  `end_date`   DATE NOT NULL,
-  PRIMARY KEY (`id`)
+  `promotion_ID` INT  NOT NULL AUTO_INCREMENT,
+  `from`         DATE NOT NULL,
+  `to`           DATE NOT NULL,
+  PRIMARY KEY (`promotion_ID`)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Promotion_Item  (M:N Promotion <-> Product)
 -- ---------------------------------------------------------------------
 CREATE TABLE `Promotion_Item` (
-  `id`           INT          NOT NULL AUTO_INCREMENT,
-  `promotion_id` INT          NOT NULL,
+  `promotion_ID` INT          NOT NULL,
+  `Item_no`      INT          NOT NULL,
   `product_id`   INT          NOT NULL,
   `description`  VARCHAR(100) NOT NULL,
   `image`        VARCHAR(255) NULL,
-  PRIMARY KEY (`id`),
-  INDEX `fk_PI_Promotion_idx` (`promotion_id`),
+  PRIMARY KEY (`promotion_ID`, `Item_no`),
   INDEX `fk_PI_Product_idx` (`product_id`),
   CONSTRAINT `fk_PI_Promotion`
-    FOREIGN KEY (`promotion_id`) REFERENCES `Promotion` (`id`)
-    ON DELETE NO ACTION ON UPDATE NO ACTION,
+    FOREIGN KEY (`promotion_ID`) REFERENCES `Promotion` (`promotion_ID`),
   CONSTRAINT `fk_PI_Product`
-    FOREIGN KEY (`product_id`) REFERENCES `Product` (`id`)
-    ON DELETE NO ACTION ON UPDATE NO ACTION
+    FOREIGN KEY (`product_id`) REFERENCES `Product` (`product_ID`)
 ) ENGINE = InnoDB;
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -5,22 +5,13 @@
  */
 require_once __DIR__ . '/includes/db.php';
 
-$q = $_GET['q'] ?? '';
-$q = is_string($q) ? trim($q) : '';
-$q = mb_substr($q, 0, 100);          // validation: at most 100 characters
-
-$results = [];
+$products = [];
+$q = mb_substr(trim((string) filter_input(INPUT_GET, 'q')), 0, 100);
 if ($q !== '') {
-    // Escape LIKE wildcards so % and _ are searched as normal text.
-    $like = '%' . addcslashes($q, '%_\\') . '%';
-    $results = db_query(
-        'SELECT id, name, description, price, sold, rating, image
-           FROM Product
-          WHERE name LIKE ?
-          ORDER BY name',
-        's',
-        [$like]
-    );
+    $like = '%' . addcslashes($q, '%_\\') . '%'; // escape LIKE wildcards
+    $products = query_all('SELECT product_ID, name, description, price, sold, rating, image
+                             FROM Product WHERE name LIKE ? ORDER BY name',
+                          's', [$like]);
 }
 
 $pageTitle   = $q === '' ? 'Search' : 'Search: ' . $q;
@@ -40,22 +31,16 @@ require __DIR__ . '/includes/header.php';
             <a href="search.php?q=laptop">laptop</a>,
             <a href="search.php?q=gaming">gaming</a></p>
     </section>
-<?php elseif (!$results): ?>
-    <div class="page-head"><div>
-        <h1>Results for &ldquo;<?= e($q) ?>&rdquo;</h1>
-    </div></div>
+<?php elseif (!$products): ?>
     <section class="panel empty">
-        <h2>No products found</h2>
-        <p>No product name matches &ldquo;<?= e($q) ?>&rdquo;. Check the spelling or try a shorter word.</p>
+        <h1>No products found</h1>
+        <p>No product name matches &quot;<strong><?= e($q) ?></strong>&quot;. Check the spelling or try a shorter word.</p>
         <a class="btn" href="index.php">Back to home</a>
     </section>
 <?php else: ?>
-    <div class="page-head"><div>
-        <h1>Results for &ldquo;<?= e($q) ?>&rdquo;</h1>
-        <p class="muted"><?= count($results) ?> products found</p>
-    </div></div>
+    <h1 class="section-title"><?= count($products) ?> result<?= count($products) === 1 ? '' : 's' ?> for &ldquo;<?= e($q) ?>&rdquo;</h1>
     <div class="grid">
-        <?php foreach ($results as $product) { include __DIR__ . '/includes/product_card.php'; } ?>
+        <?php foreach ($products as $product) { include __DIR__ . '/includes/product_card.php'; } ?>
     </div>
 <?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

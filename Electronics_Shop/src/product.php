@@ -7,12 +7,11 @@
 require_once __DIR__ . '/includes/db.php';
 
 $id = get_id();
-$product = $id === null ? null : db_query_one(
-    'SELECT p.id, p.name, p.description, p.price, p.sold, p.rating, p.image,
-            c.id AS category_id, c.name AS category_name
+$product = $id === null ? null : query_one(
+    'SELECT p.*, c.name AS category_name
        FROM Product p
-       JOIN Category c ON c.id = p.category_id
-      WHERE p.id = ?',
+       JOIN Category c ON c.category_ID = p.category_ID
+      WHERE p.product_ID = ?',
     'i',
     [$id]
 );
@@ -21,29 +20,29 @@ if ($product === null) {
     not_found('Product not found', 'The product you are looking for does not exist.');
 }
 
-$gallery = db_query('SELECT url FROM image WHERE product_id = ? ORDER BY id', 'i', [$product['id']]);
+$gallery = query_all('SELECT name FROM image WHERE product_id = ? ORDER BY image_ID', 'i', [$product['product_ID']]);
 
-$specs = db_query(
-    'SELECT s.name, ps.value
+$specs = query_all(
+    'SELECT s.name, ps.specification_value
        FROM Product_Specification ps
-       JOIN Specification s ON s.id = ps.specification_id
-      WHERE ps.product_id = ?
-      ORDER BY s.id',
+       JOIN Specification s ON s.specification_ID = ps.specification_ID
+      WHERE ps.product_ID = ?
+      ORDER BY s.specification_ID',
     'i',
-    [$product['id']]
+    [$product['product_ID']]
 );
 
-$images    = array_merge([$product['image']], array_column($gallery, 'url'));
+$images    = array_merge([$product['image']], array_column($gallery, 'name'));
 $salePrice = $product['sold'] !== null ? (float) $product['sold'] : (float) $product['price'];
 $saving    = (float) $product['price'] - $salePrice;
 
 $pageTitle = $product['name'];
-$activeNav = 'cat' . $product['category_id'];
+$activeNav = 'cat' . $product['category_ID'];
 require __DIR__ . '/includes/header.php';
 ?>
 <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="index.php">Home</a> <span>&rsaquo;</span>
-    <a href="category.php?id=<?= (int) $product['category_id'] ?>"><?= e($product['category_name']) ?></a>
+    <a href="category.php?id=<?= (int) $product['category_ID'] ?>"><?= e($product['category_name']) ?></a>
     <span>&rsaquo;</span> <?= e($product['name']) ?>
 </nav>
 
@@ -65,7 +64,7 @@ require __DIR__ . '/includes/header.php';
     <div class="info">
         <h1><?= e($product['name']) ?></h1>
         <p class="muted">Category:
-            <a href="category.php?id=<?= (int) $product['category_id'] ?>"><?= e($product['category_name']) ?></a></p>
+            <a href="category.php?id=<?= (int) $product['category_ID'] ?>"><?= e($product['category_name']) ?></a></p>
         <?= stars((int) $product['rating']) ?>
 
         <p class="price price-lg">
@@ -84,13 +83,13 @@ require __DIR__ . '/includes/header.php';
             <table class="specs">
                 <tbody>
                 <?php foreach ($specs as $spec): ?>
-                    <tr><th scope="row"><?= e($spec['name']) ?></th><td><?= e($spec['value']) ?></td></tr>
+                    <tr><th scope="row"><?= e($spec['name']) ?></th><td><?= e($spec['specification_value']) ?></td></tr>
                 <?php endforeach; ?>
                 </tbody>
             </table>
         <?php endif; ?>
 
-        <a class="btn" href="category.php?id=<?= (int) $product['category_id'] ?>">&lsaquo; Back to <?= e($product['category_name']) ?></a>
+        <a class="btn" href="category.php?id=<?= (int) $product['category_ID'] ?>">&lsaquo; Back to <?= e($product['category_name']) ?></a>
     </div>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

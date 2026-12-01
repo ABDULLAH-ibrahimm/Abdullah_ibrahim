@@ -6,7 +6,7 @@
  */
 require_once __DIR__ . '/db.php';
 
-$categories = db_query('SELECT id, name, image FROM Category ORDER BY id');
+$categories = query_all('SELECT category_ID, name, image FROM Category ORDER BY category_ID');
 
 $lang = (($_COOKIE['lang'] ?? 'en') === 'ar') ? 'ar' : 'en';
 $dir  = $lang === 'ar' ? 'rtl' : 'ltr';
@@ -55,8 +55,8 @@ $title = isset($pageTitle) ? $pageTitle . ' | ' . SITE_NAME : SITE_NAME;
         <ul class="container">
             <li><a href="index.php" class="<?= $activeNav === 'home' ? 'active' : '' ?>">Home</a></li>
             <?php foreach ($categories as $cat): ?>
-                <li><a href="category.php?id=<?= (int) $cat['id'] ?>"
-                       class="<?= $activeNav === 'cat' . $cat['id'] ? 'active' : '' ?>"><?= e($cat['name']) ?></a></li>
+                <li><a href="category.php?id=<?= (int) $cat['category_ID'] ?>"
+                       class="<?= $activeNav === 'cat' . $cat['category_ID'] ? 'active' : '' ?>"><?= e($cat['name']) ?></a></li>
             <?php endforeach; ?>
             <li><a href="discount.php" class="<?= $activeNav === 'discount' ? 'active' : '' ?>">Discounts</a></li>
         </ul>
