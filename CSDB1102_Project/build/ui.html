@@ -1,0 +1,21 @@
+<html><head><style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef1f5}
+.top{background:#1f3b63;color:#fff;padding:12px 20px;font-size:18px;font-weight:bold}
+.wrap{display:flex}.nav{width:190px;background:#2b2f36;min-height:560px;padding-top:10px}
+.nav div{color:#cfd3da;padding:10px 20px;font-size:14px}.nav .on{background:#3b4250;color:#fff;border-left:4px solid #4ea1ff}
+.main{flex:1;padding:22px 30px}h2{margin:0 0 14px;color:#1f3b63}
+.card{background:#fff;border-radius:6px;padding:18px 22px;box-shadow:0 1px 4px rgba(0,0,0,.15);width:620px}
+label{display:block;font-size:13px;color:#444;margin:10px 0 4px}
+input,select{width:100%;padding:8px;border:1px solid #c5ccd6;border-radius:4px;font-size:14px;box-sizing:border-box;background:#fafbfc}
+.row{display:flex;gap:14px}.row>div{flex:1}
+.btns{margin-top:18px;display:flex;justify-content:space-between}
+button{padding:8px 18px;border-radius:4px;border:1px solid #aaa;background:#fff;font-size:14px}.p{background:#1f6fd1;color:#fff;border:none}
+</style></head><body><div id=ui style="width:900px">
+<div class=top>Car Rental Management System</div>
+<div class=wrap><div class=nav><div>Home</div><div>Branches</div><div>Customers</div><div>Vehicles</div><div class=on>Rentals</div></div>
+<div class=main><h2>New Rental</h2><div class=card>
+<div class=row><div><label>Rental ID</label><input value="5006"></div><div><label>Customer</label><select><option>1002 - Fatma Al-Shanfari</option></select></div></div>
+<div class=row><div><label>Vehicle</label><select><option>101 - Toyota Camry (CAR)</option></select></div><div><label>Daily Rate (OMR)</label><input value="18.00"></div></div>
+<div class=row><div><label>Rental Date</label><input value="01-12-2026"></div><div><label>Return Date</label><input value="03-12-2026"></div></div>
+<label>Total Cost (OMR)</label><input value="36.00">
+<div class=btns><button>Cancel</button><button class=p>Create</button></div></div></div></div></div></body></html>

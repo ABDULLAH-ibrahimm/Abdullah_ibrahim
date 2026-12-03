@@ -1,0 +1,24 @@
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0
+
+SQL> DELETE FROM RENTAL
+  2  WHERE  Rental_ID = 5004;
+
+1 row deleted.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL>
+SQL> SELECT * FROM RENTAL;
+
+ RENTAL_ID CUSTOMER_ID VEHICLE_ID RENTAL_DATE RETURN_DATE TOTAL_COST
+---------- ----------- ---------- ----------- ----------- ----------
+      5001        1001        101 01-11-2026  04-11-2026       54.00
+      5002        1002        103 05-11-2026  06-11-2026       10.00
+      5003        1003        102 10-11-2026  15-11-2026      175.00
+      5005        1001        103 25-11-2026  27-11-2026       20.00
+
+SQL> exit

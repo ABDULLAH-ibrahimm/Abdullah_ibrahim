@@ -1,0 +1,37 @@
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0
+
+SQL> ALTER TABLE CUSTOMER ADD Nationality VARCHAR2(30);
+
+Table altered.
+
+SQL>
+SQL> UPDATE CUSTOMER SET Nationality = 'Omani';
+
+4 rows updated.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL>
+SQL> DESC CUSTOMER
+ Name
+ ------------------------- -------- --------------------------
+ CUSTOMER_ID               NOT NULL NUMBER(6)
+ CUSTOMER_NAME             NOT NULL VARCHAR2(60)
+ PHONE                     NOT NULL VARCHAR2(15)
+ EMAIL                              VARCHAR2(60)
+ LICENSE_NO                NOT NULL VARCHAR2(20)
+ NATIONALITY                        VARCHAR2(30)
+
+SQL> SELECT Customer_ID, Customer_Name, Nationality FROM CUSTOMER;
+
+CUSTOMER_ID CUSTOMER_NAME      NATIONALITY
+----------- ------------------ -----------
+       1001 Ahmed Al-Balushi   Omani
+       1002 Fatma Al-Shanfari  Omani
+       1003 Salim Al-Kathiri   Omani
+       1004 Maryam Al-Hinai    Omani
+
+SQL> exit

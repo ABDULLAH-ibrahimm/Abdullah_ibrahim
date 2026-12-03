@@ -1,0 +1,7 @@
+ALTER TABLE CUSTOMER ADD Nationality VARCHAR2(30);
+
+UPDATE CUSTOMER SET Nationality = 'Omani';
+COMMIT;
+
+DESC CUSTOMER
+SELECT Customer_ID, Customer_Name, Nationality FROM CUSTOMER;
