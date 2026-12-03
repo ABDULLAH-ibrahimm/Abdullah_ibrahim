@@ -1,20 +1,20 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:00:53 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:43:31 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Thu Dec 03 2026 18:00:53 +00:00
+Last Successful login time: Thu Dec 03 2026 18:43:31 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
-SQL> SQL> SQL> SQL> SQL> SQL> CREATE TABLE BRANCH (
-  2    Branch_ID     NUMBER(5)     PRIMARY KEY,
-  3    Branch_Name   VARCHAR2(50)  NOT NULL,
-  4    City          VARCHAR2(30)  NOT NULL,
-  5    Branch_Phone  VARCHAR2(15)  UNIQUE
+SQL> SQL> SQL> SQL> SQL> SQL> CREATE TABLE PUBLISHER (
+  2    Publisher_ID    NUMBER(5)     PRIMARY KEY,
+  3    Publisher_Name  VARCHAR2(60)  NOT NULL,
+  4    Country         VARCHAR2(30)  NOT NULL,
+  5    Phone           VARCHAR2(15)  UNIQUE
   6  );
 
 Table created.
@@ -25,56 +25,56 @@ SQL> CREATE TABLE CUSTOMER (
   3    Customer_Name  VARCHAR2(60)  NOT NULL,
   4    Phone          VARCHAR2(15)  NOT NULL,
   5    Email          VARCHAR2(60)  UNIQUE,
-  6    License_No     VARCHAR2(20)  NOT NULL UNIQUE
+  6    City           VARCHAR2(30)
   7  );
 
 Table created.
 
 SQL> 
-SQL> CREATE TABLE VEHICLE (
-  2    Vehicle_ID        NUMBER(6)     PRIMARY KEY,
-  3    Plate_No          VARCHAR2(15)  NOT NULL UNIQUE,
-  4    Model             VARCHAR2(40)  NOT NULL,
-  5    Manufacture_Year  NUMBER(4),
-  6    Daily_Rate        NUMBER(6,2)   NOT NULL CHECK (Daily_Rate > 0),
-  7    Vehicle_Type      VARCHAR2(12)  NOT NULL
-  8                      CHECK (Vehicle_Type IN ('CAR','MOTORCYCLE')),
-  9    Branch_ID         NUMBER(5)     NOT NULL
- 10                      REFERENCES BRANCH(Branch_ID)
- 11  );
+SQL> CREATE TABLE BOOK (
+  2    Book_ID       NUMBER(6)     PRIMARY KEY,
+  3    ISBN          VARCHAR2(17)  NOT NULL UNIQUE,
+  4    Title         VARCHAR2(100) NOT NULL,
+  5    Author        VARCHAR2(60)  NOT NULL,
+  6    Price         NUMBER(6,2)   NOT NULL CHECK (Price > 0),
+  7    Publish_Year  NUMBER(4),
+  8    Book_Type     VARCHAR2(10)  NOT NULL
+  9                  CHECK (Book_Type IN ('PRINTED','EBOOK')),
+ 10    Publisher_ID  NUMBER(5)     NOT NULL
+ 11                  REFERENCES PUBLISHER(Publisher_ID)
+ 12  );
 
 Table created.
 
 SQL> 
-SQL> CREATE TABLE CAR (
-  2    Vehicle_ID   NUMBER(6)     PRIMARY KEY
-  3                 REFERENCES VEHICLE(Vehicle_ID) ON DELETE CASCADE,
-  4    No_Of_Seats  NUMBER(2)     NOT NULL,
-  5    Fuel_Type    VARCHAR2(15)  DEFAULT 'Petrol'
+SQL> CREATE TABLE PRINTED_BOOK (
+  2    Book_ID       NUMBER(6)     PRIMARY KEY
+  3                  REFERENCES BOOK(Book_ID) ON DELETE CASCADE,
+  4    No_Of_Pages   NUMBER(5)     NOT NULL,
+  5    Cover_Type    VARCHAR2(15)  DEFAULT 'Paperback'
   6  );
 
 Table created.
 
 SQL> 
-SQL> CREATE TABLE MOTORCYCLE (
-  2    Vehicle_ID       NUMBER(6)  PRIMARY KEY
-  3                     REFERENCES VEHICLE(Vehicle_ID) ON DELETE CASCADE,
-  4    Engine_CC        NUMBER(5)  NOT NULL,
-  5    Helmet_Included  CHAR(1)    DEFAULT 'Y' CHECK (Helmet_Included IN ('Y','N'))
+SQL> CREATE TABLE EBOOK (
+  2    Book_ID       NUMBER(6)     PRIMARY KEY
+  3                  REFERENCES BOOK(Book_ID) ON DELETE CASCADE,
+  4    File_Size_MB  NUMBER(6,1)   NOT NULL,
+  5    File_Format   VARCHAR2(10)  CHECK (File_Format IN ('PDF','EPUB','MOBI'))
   6  );
 
 Table created.
 
 SQL> 
-SQL> CREATE TABLE RENTAL (
-  2    Rental_ID    NUMBER(8)    PRIMARY KEY,
-  3    Customer_ID  NUMBER(6)    NOT NULL REFERENCES CUSTOMER(Customer_ID),
-  4    Vehicle_ID   NUMBER(6)    NOT NULL REFERENCES VEHICLE(Vehicle_ID),
-  5    Rental_Date  DATE         NOT NULL,
-  6    Return_Date  DATE         NOT NULL,
-  7    Total_Cost   NUMBER(8,2)  NOT NULL,
-  8    CONSTRAINT chk_rental_dates CHECK (Return_Date >= Rental_Date)
-  9  );
+SQL> CREATE TABLE PURCHASE (
+  2    Purchase_ID    NUMBER(8)    PRIMARY KEY,
+  3    Customer_ID    NUMBER(6)    NOT NULL REFERENCES CUSTOMER(Customer_ID),
+  4    Book_ID        NUMBER(6)    NOT NULL REFERENCES BOOK(Book_ID),
+  5    Purchase_Date  DATE         NOT NULL,
+  6    Quantity       NUMBER(3)    NOT NULL CHECK (Quantity > 0),
+  7    Total_Amount   NUMBER(8,2)  NOT NULL
+  8  );
 
 Table created.
 

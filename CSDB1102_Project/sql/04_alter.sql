@@ -1,7 +1,7 @@
-ALTER TABLE CUSTOMER ADD Nationality VARCHAR2(30);
+ALTER TABLE CUSTOMER ADD Membership VARCHAR2(10);
 
-UPDATE CUSTOMER SET Nationality = 'Omani';
+UPDATE CUSTOMER SET Membership = 'Regular';
 COMMIT;
 
 DESC CUSTOMER
-SELECT Customer_ID, Customer_Name, Nationality FROM CUSTOMER;
+SELECT Customer_ID, Customer_Name, Membership FROM CUSTOMER;

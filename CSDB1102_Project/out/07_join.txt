@@ -1,27 +1,27 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:00:55 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:43:32 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Thu Dec 03 2026 18:00:55 +00:00
+Last Successful login time: Thu Dec 03 2026 18:43:32 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
-SQL> SQL> SQL> SQL> SQL> SQL> SELECT c.Customer_ID, c.Customer_Name, r.Rental_ID,
-  2         r.Rental_Date, r.Return_Date, r.Total_Cost
+SQL> SQL> SQL> SQL> SQL> SQL> SELECT c.Customer_ID, c.Customer_Name, p.Purchase_ID,
+  2         p.Purchase_Date, p.Quantity, p.Total_Amount
   3  FROM   CUSTOMER c
-  4  JOIN   RENTAL r ON c.Customer_ID = r.Customer_ID
-  5  ORDER BY c.Customer_ID, r.Rental_Date;
+  4  JOIN   PURCHASE p ON c.Customer_ID = p.Customer_ID
+  5  ORDER BY c.Customer_ID, p.Purchase_Date;
 
-CUSTOMER_ID CUSTOMER_NAME       RENTAL_ID RENTAL_DATE RETURN_DATE TOTAL_COST
------------ ------------------ ---------- ----------- ----------- ----------
-       1001 Ahmed Al-Balushi         5001 01-11-2026  04-11-2026       54.00
-       1001 Ahmed Al-Balushi         5005 25-11-2026  27-11-2026       20.00
-       1002 Fatma Al-Shanfari        5002 05-11-2026  06-11-2026       10.00
-       1003 Salim Al-Kathiri         5003 10-11-2026  15-11-2026      175.00
+CUSTOMER_ID CUSTOMER_NAME      PURCHASE_ID PURCHASE_DATE   QUANTITY TOTAL_AMOUNT
+----------- ------------------ ----------- ------------- ---------- ------------
+       1001 Ahmed Al-Balushi          5001 01-11-2026             2         9.00
+       1001 Ahmed Al-Balushi          5005 25-11-2026             1        12.00
+       1002 Fatma Al-Shanfari         5002 05-11-2026             1        12.00
+       1003 Salim Al-Kathiri          5003 10-11-2026             3         9.60
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

@@ -1,5 +1,5 @@
-SELECT c.Customer_ID, c.Customer_Name, r.Rental_ID,
-       r.Rental_Date, r.Return_Date, r.Total_Cost
+SELECT c.Customer_ID, c.Customer_Name, p.Purchase_ID,
+       p.Purchase_Date, p.Quantity, p.Total_Amount
 FROM   CUSTOMER c
-JOIN   RENTAL r ON c.Customer_ID = r.Customer_ID
-ORDER BY c.Customer_ID, r.Rental_Date;
+JOIN   PURCHASE p ON c.Customer_ID = p.Customer_ID
+ORDER BY c.Customer_ID, p.Purchase_Date;

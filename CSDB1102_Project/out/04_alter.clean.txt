@@ -1,12 +1,12 @@
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0
 
-SQL> ALTER TABLE CUSTOMER ADD Nationality VARCHAR2(30);
+SQL> ALTER TABLE CUSTOMER ADD Membership VARCHAR2(10);
 
 Table altered.
 
 SQL>
-SQL> UPDATE CUSTOMER SET Nationality = 'Omani';
+SQL> UPDATE CUSTOMER SET Membership = 'Regular';
 
 4 rows updated.
 
@@ -22,16 +22,16 @@ SQL> DESC CUSTOMER
  CUSTOMER_NAME             NOT NULL VARCHAR2(60)
  PHONE                     NOT NULL VARCHAR2(15)
  EMAIL                              VARCHAR2(60)
- LICENSE_NO                NOT NULL VARCHAR2(20)
- NATIONALITY                        VARCHAR2(30)
+ CITY                               VARCHAR2(30)
+ MEMBERSHIP                         VARCHAR2(10)
 
-SQL> SELECT Customer_ID, Customer_Name, Nationality FROM CUSTOMER;
+SQL> SELECT Customer_ID, Customer_Name, Membership FROM CUSTOMER;
 
-CUSTOMER_ID CUSTOMER_NAME      NATIONALITY
------------ ------------------ -----------
-       1001 Ahmed Al-Balushi   Omani
-       1002 Fatma Al-Shanfari  Omani
-       1003 Salim Al-Kathiri   Omani
-       1004 Maryam Al-Hinai    Omani
+CUSTOMER_ID CUSTOMER_NAME      MEMBERSHIP
+----------- ------------------ ----------
+       1001 Ahmed Al-Balushi   Regular
+       1002 Fatma Al-Shanfari  Regular
+       1003 Salim Al-Kathiri   Regular
+       1004 Maryam Al-Hinai    Regular
 
 SQL> exit

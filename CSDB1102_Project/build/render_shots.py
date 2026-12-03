@@ -2,8 +2,8 @@ import html, re, sys, os
 from playwright.sync_api import sync_playwright
 OUT='out'; IMG='images'
 # (script file, screenshot name, max lines per image)
-JOBS=[('01_create','create',40),('01b_describe','describe',60),('02a_insert_branch_customer','insert1',60),
-      ('02b_insert_vehicles','insert2',60),('02c_insert_rental','insert3',60),('02d_select_all','select_all',60),
+JOBS=[('01_create','create',40),('01b_describe','describe',60),('02a_insert_publisher_customer','insert1',60),
+      ('02b_insert_books','insert2',60),('02c_insert_purchase','insert3',60),('02d_select_all','select_all',60),
       ('03_update','update',60),('04_alter','alter',60),('05_delete','delete',60),('06_select','select_where',60),('07_join','join',60)]
 FEED=re.compile(r'^(Table created\.|Table altered\.|\d+ rows? (created|updated|deleted|selected)\.|Commit complete\.|Session altered\.)$')
 def color(l):
@@ -37,7 +37,7 @@ with sync_playwright() as p:
             cur.append(l)
         chunks.append(cur)
         for i,c in enumerate(chunks):
-            cmd=f'docker exec -it oradb sqlplus carrental@FREEPDB1 @{f}.sql' if i==0 else '(continued)'
+            cmd=f'docker exec -it oradb sqlplus bookstore@FREEPDB1 @{f}.sql' if i==0 else '(continued)'
             if i>0: c=['...']+c
             pg.set_content(page(c,cmd)); fn=f'{IMG}/{name}{"" if len(chunks)==1 else "_"+str(i+1)}.png'
             pg.locator('#w').screenshot(path=fn); print(fn)

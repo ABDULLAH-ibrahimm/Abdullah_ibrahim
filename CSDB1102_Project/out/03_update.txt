@@ -1,25 +1,25 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:00:54 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:43:32 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Thu Dec 03 2026 18:00:54 +00:00
+Last Successful login time: Thu Dec 03 2026 18:43:32 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
-SQL> SQL> SQL> SQL> SQL> SQL> SELECT Vehicle_ID, Model, Daily_Rate FROM VEHICLE WHERE Vehicle_ID = 103;
+SQL> SQL> SQL> SQL> SQL> SQL> SELECT Book_ID, Title, Price FROM BOOK WHERE Book_ID = 103;
 
-VEHICLE_ID MODEL          DAILY_RATE
----------- -------------- ----------
-       103 Honda CB500         10.00
+   BOOK_ID TITLE                    PRICE
+---------- ---------------------- -------
+       103 Database Fundamentals    12.00
 
 SQL> 
-SQL> UPDATE VEHICLE
-  2  SET    Daily_Rate = 11.50
-  3  WHERE  Vehicle_ID = 103;
+SQL> UPDATE BOOK
+  2  SET    Price = 10.50
+  3  WHERE  Book_ID = 103;
 
 1 row updated.
 
@@ -29,11 +29,11 @@ SQL> COMMIT;
 Commit complete.
 
 SQL> 
-SQL> SELECT Vehicle_ID, Model, Daily_Rate FROM VEHICLE WHERE Vehicle_ID = 103;
+SQL> SELECT Book_ID, Title, Price FROM BOOK WHERE Book_ID = 103;
 
-VEHICLE_ID MODEL          DAILY_RATE
----------- -------------- ----------
-       103 Honda CB500         11.50
+   BOOK_ID TITLE                    PRICE
+---------- ---------------------- -------
+       103 Database Fundamentals    10.50
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

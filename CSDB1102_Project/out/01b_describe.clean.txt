@@ -1,13 +1,13 @@
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0
 
-SQL> DESC BRANCH
+SQL> DESC PUBLISHER
  Name                      Null?    Type
  ------------------------- -------- --------------------------
- BRANCH_ID                 NOT NULL NUMBER(5)
- BRANCH_NAME               NOT NULL VARCHAR2(50)
- CITY                      NOT NULL VARCHAR2(30)
- BRANCH_PHONE                       VARCHAR2(15)
+ PUBLISHER_ID              NOT NULL NUMBER(5)
+ PUBLISHER_NAME            NOT NULL VARCHAR2(60)
+ COUNTRY                   NOT NULL VARCHAR2(30)
+ PHONE                              VARCHAR2(15)
 
 SQL> DESC CUSTOMER
  Name                      Null?    Type
@@ -16,41 +16,42 @@ SQL> DESC CUSTOMER
  CUSTOMER_NAME             NOT NULL VARCHAR2(60)
  PHONE                     NOT NULL VARCHAR2(15)
  EMAIL                              VARCHAR2(60)
- LICENSE_NO                NOT NULL VARCHAR2(20)
+ CITY                               VARCHAR2(30)
 
-SQL> DESC VEHICLE
+SQL> DESC BOOK
  Name                      Null?    Type
  ------------------------- -------- --------------------------
- VEHICLE_ID                NOT NULL NUMBER(6)
- PLATE_NO                  NOT NULL VARCHAR2(15)
- MODEL                     NOT NULL VARCHAR2(40)
- MANUFACTURE_YEAR                   NUMBER(4)
- DAILY_RATE                NOT NULL NUMBER(6,2)
- VEHICLE_TYPE              NOT NULL VARCHAR2(12)
- BRANCH_ID                 NOT NULL NUMBER(5)
+ BOOK_ID                   NOT NULL NUMBER(6)
+ ISBN                      NOT NULL VARCHAR2(17)
+ TITLE                     NOT NULL VARCHAR2(100)
+ AUTHOR                    NOT NULL VARCHAR2(60)
+ PRICE                     NOT NULL NUMBER(6,2)
+ PUBLISH_YEAR                       NUMBER(4)
+ BOOK_TYPE                 NOT NULL VARCHAR2(10)
+ PUBLISHER_ID              NOT NULL NUMBER(5)
 
-SQL> DESC CAR
+SQL> DESC PRINTED_BOOK
  Name                      Null?    Type
  ------------------------- -------- --------------------------
- VEHICLE_ID                NOT NULL NUMBER(6)
- NO_OF_SEATS               NOT NULL NUMBER(2)
- FUEL_TYPE                          VARCHAR2(15)
+ BOOK_ID                   NOT NULL NUMBER(6)
+ NO_OF_PAGES               NOT NULL NUMBER(5)
+ COVER_TYPE                         VARCHAR2(15)
 
-SQL> DESC MOTORCYCLE
+SQL> DESC EBOOK
  Name                      Null?    Type
  ------------------------- -------- --------------------------
- VEHICLE_ID                NOT NULL NUMBER(6)
- ENGINE_CC                 NOT NULL NUMBER(5)
- HELMET_INCLUDED                    CHAR(1)
+ BOOK_ID                   NOT NULL NUMBER(6)
+ FILE_SIZE_MB              NOT NULL NUMBER(6,1)
+ FILE_FORMAT                        VARCHAR2(10)
 
-SQL> DESC RENTAL
+SQL> DESC PURCHASE
  Name                      Null?    Type
  ------------------------- -------- --------------------------
- RENTAL_ID                 NOT NULL NUMBER(8)
+ PURCHASE_ID               NOT NULL NUMBER(8)
  CUSTOMER_ID               NOT NULL NUMBER(6)
- VEHICLE_ID                NOT NULL NUMBER(6)
- RENTAL_DATE               NOT NULL DATE
- RETURN_DATE               NOT NULL DATE
- TOTAL_COST                NOT NULL NUMBER(8,2)
+ BOOK_ID                   NOT NULL NUMBER(6)
+ PURCHASE_DATE             NOT NULL DATE
+ QUANTITY                  NOT NULL NUMBER(3)
+ TOTAL_AMOUNT              NOT NULL NUMBER(8,2)
 
 SQL> exit

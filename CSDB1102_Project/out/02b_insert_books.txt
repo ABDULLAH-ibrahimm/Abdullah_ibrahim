@@ -1,0 +1,48 @@
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:43:31 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Thu Dec 03 2026 18:43:31 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> INSERT INTO BOOK VALUES (101, '978-0141439518', 'Pride and Prejudice', 'Jane Austen', 4.50, 2003, 'PRINTED', 2);
+
+1 row created.
+
+SQL> INSERT INTO BOOK VALUES (102, '978-9772930012', 'Arabic Grammar Basics', 'Ahmed Saleh', 3.20, 2021, 'PRINTED', 1);
+
+1 row created.
+
+SQL> INSERT INTO BOOK VALUES (103, '978-0198700012', 'Database Fundamentals', 'Mark Wilson', 12.00, 2022, 'EBOOK', 2);
+
+1 row created.
+
+SQL> INSERT INTO BOOK VALUES (104, '978-6035090334', 'Learn Python Fast', 'Sami Al-Harbi', 6.75, 2023, 'EBOOK', 3);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO PRINTED_BOOK VALUES (101, 432, 'Paperback');
+
+1 row created.
+
+SQL> INSERT INTO PRINTED_BOOK VALUES (102, 210, 'Hardcover');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO EBOOK VALUES (103, 8.5, 'PDF');
+
+1 row created.
+
+SQL> INSERT INTO EBOOK VALUES (104, 3.2, 'EPUB');
+
+1 row created.
+
+SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

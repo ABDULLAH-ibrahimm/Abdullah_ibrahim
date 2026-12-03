@@ -1,4 +1,4 @@
-SELECT Vehicle_ID, Model, Vehicle_Type, Daily_Rate
-FROM   VEHICLE
-WHERE  Daily_Rate > 11
-ORDER BY Daily_Rate DESC;
+SELECT Book_ID, Title, Author, Book_Type, Price
+FROM   BOOK
+WHERE  Price > 4
+ORDER BY Price DESC;

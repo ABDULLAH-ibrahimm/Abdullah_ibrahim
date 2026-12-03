@@ -1,65 +1,65 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:00:54 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:43:32 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Thu Dec 03 2026 18:00:54 +00:00
+Last Successful login time: Thu Dec 03 2026 18:43:32 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
-SQL> SQL> SQL> SQL> SQL> SQL> SELECT * FROM BRANCH;
+SQL> SQL> SQL> SQL> SQL> SQL> SELECT * FROM PUBLISHER;
 
- BRANCH_ID BRANCH_NAME      CITY     BRANCH_PHONE
----------- ---------------- -------- ---------------
-         1 Salalah Central  Salalah  23290011
-         2 Muscat Airport   Muscat   24510022
-         3 Sohar City       Sohar    26840033
-         4 Nizwa Gate       Nizwa    25410044
+PUBLISHER_ID PUBLISHER_NAME           COUNTRY      PHONE
+------------ ------------------------ ------------ ---------------
+           1 Dar Al-Shorouk           Egypt        22345001
+           2 Oxford University Press  UK           44186555
+           3 Jarir Publishing         Saudi Arabia 96614622
+           4 Al-Roya Press            Oman         24480044
 
 SQL> SELECT * FROM CUSTOMER;
 
-CUSTOMER_ID CUSTOMER_NAME      PHONE           EMAIL                  LICENSE_NO
------------ ------------------ --------------- ---------------------- ----------
-       1001 Ahmed Al-Balushi   99123456        ahmed.b@mail.com       OM-784512
-       1002 Fatma Al-Shanfari  92234567        fatma.s@mail.com       OM-665201
-       1003 Salim Al-Kathiri   91345678        salim.k@mail.com       OM-903377
-       1004 Maryam Al-Hinai    98456789        maryam.h@mail.com      OM-410958
+CUSTOMER_ID CUSTOMER_NAME      PHONE           EMAIL                  CITY
+----------- ------------------ --------------- ---------------------- --------
+       1001 Ahmed Al-Balushi   99123456        ahmed.b@mail.com       Salalah
+       1002 Fatma Al-Shanfari  92234567        fatma.s@mail.com       Muscat
+       1003 Salim Al-Kathiri   91345678        salim.k@mail.com       Sohar
+       1004 Maryam Al-Hinai    98456789        maryam.h@mail.com      Nizwa
 
-SQL> SELECT * FROM VEHICLE;
+SQL> SELECT * FROM BOOK;
 
-VEHICLE_ID PLATE_NO  MODEL          MANUFACTURE_YEAR DAILY_RATE VEHICLE_TYPE  BRANCH_ID
----------- --------- -------------- ---------------- ---------- ------------ ----------
-       101 1234 AB   Toyota Camry               2023      18.00 CAR                   1
-       102 5678 RS   Nissan Patrol              2024      35.00 CAR                   2
-       103 9012 MK   Honda CB500                2022      10.00 MOTORCYCLE            1
-       104 3456 HD   Yamaha MT-07               2023      12.00 MOTORCYCLE            3
+   BOOK_ID ISBN           TITLE                  AUTHOR            PRICE PUBLISH_YEAR BOOK_TYPE PUBLISHER_ID
+---------- -------------- ---------------------- --------------- ------- ------------ --------- ------------
+       101 978-0141439518 Pride and Prejudice    Jane Austen        4.50         2003 PRINTED              2
+       102 978-9772930012 Arabic Grammar Basics  Ahmed Saleh        3.20         2021 PRINTED              1
+       103 978-0198700012 Database Fundamentals  Mark Wilson       12.00         2022 EBOOK                2
+       104 978-6035090334 Learn Python Fast      Sami Al-Harbi      6.75         2023 EBOOK                3
 
-SQL> SELECT * FROM CAR;
+SQL> SELECT * FROM PRINTED_BOOK;
 
-VEHICLE_ID NO_OF_SEATS FUEL_TYPE
----------- ----------- ---------
-       101           5 Petrol
-       102           7 Diesel
+   BOOK_ID NO_OF_PAGES COVER_TYPE
+---------- ----------- ----------
+       101         432 Paperback
+       102         210 Hardcover
 
-SQL> SELECT * FROM MOTORCYCLE;
+SQL> SELECT * FROM EBOOK;
 
-VEHICLE_ID  ENGINE_CC HELMET_INCLUDED
----------- ---------- ---------------
-       103        471 Y
-       104        689 N
+   BOOK_ID FILE_SIZE_MB FILE_FORMAT
+---------- ------------ -----------
+       103          8.5 PDF
+       104          3.2 EPUB
 
-SQL> SELECT * FROM RENTAL;
+SQL> SELECT * FROM PURCHASE;
 
- RENTAL_ID CUSTOMER_ID VEHICLE_ID RENTAL_DATE RETURN_DATE TOTAL_COST
----------- ----------- ---------- ----------- ----------- ----------
-      5001        1001        101 01-11-2026  04-11-2026       54.00
-      5002        1002        103 05-11-2026  06-11-2026       10.00
-      5003        1003        102 10-11-2026  15-11-2026      175.00
-      5004        1004        104 20-11-2026  22-11-2026       24.00
-      5005        1001        103 25-11-2026  27-11-2026       20.00
+PURCHASE_ID CUSTOMER_ID    BOOK_ID PURCHASE_DATE   QUANTITY TOTAL_AMOUNT
+----------- ----------- ---------- ------------- ---------- ------------
+       5001        1001        101 01-11-2026             2         9.00
+       5002        1002        103 05-11-2026             1        12.00
+       5003        1003        102 10-11-2026             3         9.60
+       5004        1004        104 20-11-2026             1         6.75
+       5005        1001        103 25-11-2026             1        12.00
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

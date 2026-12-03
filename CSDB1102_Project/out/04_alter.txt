@@ -1,21 +1,21 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:00:54 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Thu Dec 3 18:43:32 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Thu Dec 03 2026 18:00:54 +00:00
+Last Successful login time: Thu Dec 03 2026 18:43:32 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
-SQL> SQL> SQL> SQL> SQL> SQL> ALTER TABLE CUSTOMER ADD Nationality VARCHAR2(30);
+SQL> SQL> SQL> SQL> SQL> SQL> ALTER TABLE CUSTOMER ADD Membership VARCHAR2(10);
 
 Table altered.
 
 SQL> 
-SQL> UPDATE CUSTOMER SET Nationality = 'Omani';
+SQL> UPDATE CUSTOMER SET Membership = 'Regular';
 
 4 rows updated.
 
@@ -31,17 +31,17 @@ SQL> DESC CUSTOMER
  CUSTOMER_NAME                                                                       NOT NULL VARCHAR2(60)
  PHONE                                                                               NOT NULL VARCHAR2(15)
  EMAIL                                                                                        VARCHAR2(60)
- LICENSE_NO                                                                          NOT NULL VARCHAR2(20)
- NATIONALITY                                                                                  VARCHAR2(30)
+ CITY                                                                                         VARCHAR2(30)
+ MEMBERSHIP                                                                                   VARCHAR2(10)
 
-SQL> SELECT Customer_ID, Customer_Name, Nationality FROM CUSTOMER;
+SQL> SELECT Customer_ID, Customer_Name, Membership FROM CUSTOMER;
 
-CUSTOMER_ID CUSTOMER_NAME      NATIONALITY
------------ ------------------ -----------
-       1001 Ahmed Al-Balushi   Omani
-       1002 Fatma Al-Shanfari  Omani
-       1003 Salim Al-Kathiri   Omani
-       1004 Maryam Al-Hinai    Omani
+CUSTOMER_ID CUSTOMER_NAME      MEMBERSHIP
+----------- ------------------ ----------
+       1001 Ahmed Al-Balushi   Regular
+       1002 Fatma Al-Shanfari  Regular
+       1003 Salim Al-Kathiri   Regular
+       1004 Maryam Al-Hinai    Regular
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
