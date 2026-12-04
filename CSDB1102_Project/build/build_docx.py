@@ -1,4 +1,4 @@
-import copy, sys
+import copy, sys, re
 import docx
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
@@ -41,15 +41,20 @@ def para(t='',bold=False,size=12,align=WD_ALIGN_PARAGRAPH.JUSTIFY,after=6):
     p=d.add_paragraph(); p.alignment=align; p.paragraph_format.space_after=Pt(after); p.paragraph_format.line_spacing=1.15
     if t: run(p,t,bold,size=size)
     return p
-def sub(t): p=para(t,True,13,WD_ALIGN_PARAGRAPH.LEFT,4); p.paragraph_format.space_before=Pt(12); p.paragraph_format.keep_with_next=True; return p
+def sub(t):
+    p=para(t,True,13,WD_ALIGN_PARAGRAPH.LEFT,4); p.paragraph_format.space_before=Pt(12); p.paragraph_format.keep_with_next=True
+    if re.match(r'^[a-g](\.2)?\. ',t) and not t.startswith('a. '): p.paragraph_format.page_break_before=True
+    return p
 def code(sql):
-    for line in sql.rstrip().split('\n'):
+    lines=sql.rstrip().split('\n'); short=len(lines)<25
+    for line in lines:
         p=d.add_paragraph(); p.paragraph_format.space_after=Pt(0); p.paragraph_format.line_spacing=1.0
+        p.paragraph_format.keep_with_next=short
         run(p,line if line else ' ',size=8.5,font='Consolas')
-    para('',after=2)
+    para('',after=2).paragraph_format.keep_with_next=True
 def image(name,maxw=6.4):
     w,h=Image.open(f'images/{name}.png').size
-    width=min(maxw,w/2/105)
+    width=min(maxw,w/2/105,7.6*w/h)
     p=para(align=WD_ALIGN_PARAGRAPH.CENTER); p.add_run().add_picture(f'images/{name}.png',width=Inches(width))
 def bullet(parts):
     p=para(align=WD_ALIGN_PARAGRAPH.LEFT,after=3); p.paragraph_format.left_indent=Inches(0.3)
@@ -174,34 +179,34 @@ heading('5. SQL Statements to Implement the Database Design')
 para('Executed on Oracle Database Free in Docker using SQL*Plus (user BOOKSTORE).')
 sub('a. SQL Statement to create the tables:')
 code(sqlf('01_create'))
-para('Sample Output:',True)
+para('Sample Output:',True).paragraph_format.keep_with_next=True
 image('create_1'); image('create_2')
-para('Table structure (DESC):',True,align=WD_ALIGN_PARAGRAPH.LEFT); image('describe',5.6)
-sub('b. SQL Statement to INSERT records:').paragraph_format.page_break_before=True
+para('Table structure (DESC):',True,align=WD_ALIGN_PARAGRAPH.LEFT).paragraph_format.keep_with_next=True; image('describe',5.6)
+sub('b. SQL Statement to INSERT records:')
 code(sqlf('02a_insert_publisher_customer')+'\n'+sqlf('02b_insert_books')+'\n'+sqlf('02c_insert_purchase'))
-para('Sample Output:',True)
+para('Sample Output:',True).paragraph_format.keep_with_next=True
 image('insert1'); image('insert2'); image('insert3')
-para('Data in all tables:',True,align=WD_ALIGN_PARAGRAPH.LEFT); image('select_all',6.3)
+para('Data in all tables:',True,align=WD_ALIGN_PARAGRAPH.LEFT).paragraph_format.keep_with_next=True; image('select_all',6.3)
 sub('c. SQL Statement to UPDATE any record from any table:')
-para('Purpose of SQL statement: Changes the price of book 103 from 12.00 to 10.50 OMR.')
+para('Purpose of SQL statement: Changes the price of book 103 from 12.00 to 10.50 OMR.').paragraph_format.keep_with_next=True
 code("UPDATE BOOK\nSET    Price = 10.50\nWHERE  Book_ID = 103;")
-para('Sample Output:',True); image('update',5.6)
+para('Sample Output:',True).paragraph_format.keep_with_next=True; image('update',5.6)
 sub('c.2 SQL Statement to ALTER a table (add a new column):')
-para('Purpose of SQL statement: Adds the column Membership to CUSTOMER.')
+para('Purpose of SQL statement: Adds the column Membership to CUSTOMER.').paragraph_format.keep_with_next=True
 code("ALTER TABLE CUSTOMER ADD Membership VARCHAR2(10);\n\nUPDATE CUSTOMER SET Membership = 'Regular';\nCOMMIT;")
-para('Sample Output:',True); image('alter',5.6)
+para('Sample Output:',True).paragraph_format.keep_with_next=True; image('alter',5.6)
 sub('d. SQL Statement to DELETE any record from any table:')
-para('Purpose of SQL statement: Deletes purchase 5004 from PURCHASE.')
+para('Purpose of SQL statement: Deletes purchase 5004 from PURCHASE.').paragraph_format.keep_with_next=True
 code("DELETE FROM PURCHASE\nWHERE  Purchase_ID = 5004;")
-para('Sample Output:',True); image('delete',5.8)
+para('Sample Output:',True).paragraph_format.keep_with_next=True; image('delete',5.8)
 sub('e. SQL Statement to SELECT (WHERE and ORDER BY) any record from any table:')
-para('Purpose of SQL statement: Shows books priced above 4 OMR, highest price first.')
+para('Purpose of SQL statement: Shows books priced above 4 OMR, highest price first.').paragraph_format.keep_with_next=True
 code(sqlf('06_select'))
-para('Sample Output:',True); image('select_where',5.8)
+para('Sample Output:',True).paragraph_format.keep_with_next=True; image('select_where',5.8)
 sub('f. SQL Statement to SELECT and JOIN tables from 2 tables:')
-para('Purpose of SQL statement: Shows each customer with their purchases from CUSTOMER and PURCHASE.')
+para('Purpose of SQL statement: Shows each customer with their purchases from CUSTOMER and PURCHASE.').paragraph_format.keep_with_next=True
 code(sqlf('07_join'))
-para('Sample Output:',True); image('join',6.0)
+para('Sample Output:',True).paragraph_format.keep_with_next=True; image('join',6.0)
 sub('g. Sample User Interface')
 para('Prototype "New Purchase" form (not Oracle APEX).')
 image('ui_purchase',5.8)
