@@ -31,8 +31,8 @@ def add(el): sect.addprevious(el); return el
 def page_break():
     p=d.add_paragraph(); p.add_run().add_break(WD_BREAK.PAGE)
 def heading(text):
-    page_break(); h=copy.deepcopy(H); add(h)
-    p=docx.text.paragraph.Paragraph(h,d._body); p.runs[0].text=text; p.runs[1].text=''
+    h=copy.deepcopy(H); add(h)
+    p=docx.text.paragraph.Paragraph(h,d._body); p.runs[0].text=text; p.runs[1].text=''; p.paragraph_format.page_break_before=True
 def run(p,t,bold=False,ital=False,size=12,under=False,color=None,font=FONT):
     r=p.add_run(t); r.bold=bold; r.italic=ital; r.underline=under; r.font.size=Pt(size); r.font.name=font
     if color: r.font.color.rgb=RGBColor.from_string(color)
@@ -78,33 +78,30 @@ def ttitle(T,text):
 # ================= 1. Scenario =================
 heading('1. System Description and Scenario')
 for t in [
- "The Book Store Management System is designed for a bookstore in Oman that sells both printed books and electronic books (e-books). The system stores information about PUBLISHERS, BOOKS, CUSTOMERS and the PURCHASES made by customers. It helps the staff manage the book catalogue, know which publisher supplies each book, register customers, and keep a complete record of every sale and its amount.",
- "Each PUBLISHER is identified by a unique Publisher_ID and is described by Publisher_Name, Country and Phone. A publisher can publish zero or many books in the store, but every book is published by exactly one publisher (one-to-many relationship PUBLISHES).",
- "Each BOOK is identified by a unique Book_ID and is described by its ISBN (unique), Title, Author, Price (in OMR), Publish_Year and Book_Type. The store sells two kinds of books, so BOOK is a supertype with two subtypes: PRINTED_BOOK and EBOOK. Every book must be either a printed book or an e-book and cannot be both (total and disjoint specialization); the attribute Book_Type is used as the subtype discriminator.",
- "A PRINTED_BOOK has its own attributes No_Of_Pages and Cover_Type (Paperback or Hardcover). An EBOOK has its own attributes File_Size_MB and File_Format (PDF, EPUB or MOBI).",
- "Each CUSTOMER is identified by a unique Customer_ID and is described by Customer_Name, Phone, Email (unique) and City.",
- "A customer BUYS books. One customer can buy zero or many books, and one book can be bought by zero or many customers, so BUYS is a many-to-many (M:N) relationship. The relationship itself has the attributes Purchase_Date, Quantity and Total_Amount, because these values describe one specific purchase and not the customer or the book alone. In the database, this M:N relationship becomes the associative table PURCHASE with its own identifier Purchase_ID."]:
+ "The Book Store Management System manages a bookstore in Oman that sells printed books and e-books. It stores PUBLISHERS, BOOKS, CUSTOMERS and their PURCHASES.",
+ "Each PUBLISHER has a unique Publisher_ID, Publisher_Name, Country and Phone. A publisher publishes many books, and each book has exactly one publisher (1:M relationship PUBLISHES).",
+ "Each BOOK has a unique Book_ID, ISBN, Title, Author, Price, Publish_Year and Book_Type. BOOK is a supertype with two subtypes: PRINTED_BOOK (No_Of_Pages, Cover_Type) and EBOOK (File_Size_MB, File_Format). A book is either printed or an e-book, not both (disjoint, total).",
+ "Each CUSTOMER has a unique Customer_ID, Customer_Name, Phone, Email and City.",
+ "A customer BUYS many books and a book can be bought by many customers (M:N). The relationship has the attributes Purchase_Date, Quantity and Total_Amount, and it becomes the table PURCHASE."]:
     para(t)
 sub('Business Rules:')
-for b in ["Every book is published by exactly one publisher; a publisher may publish many books.",
-          "A book must be either a PRINTED_BOOK or an EBOOK, never both (disjoint, total).",
-          "ISBN, Email and publisher Phone values cannot be repeated.",
-          "Price must be greater than zero and Quantity must be at least 1.",
-          "A purchase always refers to one existing customer and one existing book."]:
+for b in ["Every book has exactly one publisher.",
+          "A book is either a PRINTED_BOOK or an EBOOK.",
+          "ISBN and Email are unique; Price > 0 and Quantity >= 1."]:
     bullet([(b,False)])
 
 # ================= 2. EERD =================
 heading('2. Enhanced Entity Relationship Diagram')
-para('The EERD below shows the two regular entities (PUBLISHER and CUSTOMER), the supertype BOOK with its two subtypes (PRINTED_BOOK and EBOOK), all attributes with key identifiers underlined, the 1:M relationship PUBLISHES and the M:N relationship BUYS with its attributes. Cardinality and optionality are shown using crow\'s foot notation.')
+para('Keys are underlined; cardinality uses crow\'s foot notation.')
 image('eerd',6.5)
-sub('Relationships summary:')
-bullet([('PUBLISHER – PUBLISHES – BOOK: ',True),('One-to-Many (1:M). A publisher publishes zero or many books (optional many); a book is published by exactly one publisher (mandatory one).',False)])
-bullet([('CUSTOMER – BUYS – BOOK: ',True),('Many-to-Many (M:N). A customer buys zero or many books and a book is bought by zero or many customers. Attributes on the relationship: Purchase_Date, Quantity, Total_Amount.',False)])
-bullet([('BOOK – {PRINTED_BOOK, EBOOK}: ',True),('Supertype / subtype with disjoint (d) and total (double line) specialization, discriminator Book_Type.',False)])
+sub('Relationships:')
+bullet([('PUBLISHES (1:M): ',True),('one publisher – many books.',False)])
+bullet([('BUYS (M:N): ',True),('many customers – many books, with Purchase_Date, Quantity, Total_Amount.',False)])
+bullet([('BOOK → PRINTED_BOOK / EBOOK: ',True),('disjoint, total specialization (Book_Type).',False)])
 
 # ================= 3. Relational schema =================
 heading('3. Relational Schema and Relational Schema Diagram')
-para('Primary keys are underlined and foreign keys are written in italic and marked with (FK).')
+para('PK = underlined, FK = italic (FK).')
 schema=[('PUBLISHER',[('Publisher_ID','pk'),'Publisher_Name','Country','Phone']),
         ('CUSTOMER',[('Customer_ID','pk'),'Customer_Name','Phone','Email','City']),
         ('BOOK',[('Book_ID','pk'),'ISBN','Title','Author','Price','Publish_Year','Book_Type',('Publisher_ID','fk')]),
@@ -122,17 +119,17 @@ for n,cols in schema:
         if i<len(cols)-1: run(p,', ')
     run(p,' )',bold=True)
 sub('Transformation notes:')
-bullet([('Regular entities: ',True),('PUBLISHER and CUSTOMER become tables that have only a primary key (Publisher_ID, Customer_ID).',False)])
-bullet([('1:M relationship PUBLISHES: ',True),('the primary key of PUBLISHER is placed in BOOK (the "many" side) as the foreign key Publisher_ID.',False)])
-bullet([('Supertype / subtypes: ',True),('BOOK keeps the common attributes. PRINTED_BOOK and EBOOK each become a table whose primary key Book_ID is at the same time a foreign key to BOOK (one-to-one link), and they keep only their own specific attributes.',False)])
-bullet([('M:N relationship BUYS: ',True),('becomes the associative table PURCHASE that contains the foreign keys Customer_ID and Book_ID plus the relationship attributes Purchase_Date, Quantity and Total_Amount, with Purchase_ID as its primary key (a customer can buy the same book more than once).',False)])
+bullet([('Regular entities: ',True),('PUBLISHER and CUSTOMER have only a primary key.',False)])
+bullet([('1:M: ',True),('Publisher_ID is added to BOOK as a foreign key.',False)])
+bullet([('Subtypes: ',True),('PRINTED_BOOK and EBOOK use Book_ID as both PK and FK to BOOK.',False)])
+bullet([('M:N: ',True),('BUYS becomes PURCHASE with FKs Customer_ID and Book_ID.',False)])
 sub('Relational Schema Diagram:')
 image('schema_diagram',6.5)
 
 # ================= 4. Data dictionary =================
 heading('4. Normalization / Database Design')
 para('Write the data dictionary of your system. Add rows if necessary.')
-para('All tables are in Third Normal Form (3NF): every attribute is atomic (1NF), every non-key attribute depends on the whole primary key (2NF), and there are no transitive dependencies (3NF) – for example, publisher details are stored only in PUBLISHER and referenced from BOOK through Publisher_ID.')
+para('All tables are in 3NF: atomic values, full dependency on the key, and no transitive dependencies.')
 DD={'PUBLISHER':[('Publisher_ID','NUMBER (5)','Primary Key','Unique ID of the publisher / 1'),('Publisher_Name','VARCHAR2 (60)','Not Null','Name of the publisher / Dar Al-Shorouk'),
              ('Country','VARCHAR2 (30)','Not Null','Country of the publisher / Egypt'),('Phone','VARCHAR2 (15)','Unique','Publisher phone / 22345001')],
     'CUSTOMER':[('Customer_ID','NUMBER (6)','Primary Key','Unique ID of the customer / 1001'),('Customer_Name','VARCHAR2 (60)','Not Null','Full name / Ahmed Al-Balushi'),
@@ -174,40 +171,39 @@ for n,hdr,rows in SR:
 # ================= 5. SQL =================
 def sqlf(n): return open(f'sql/{n}.sql').read()
 heading('5. SQL Statements to Implement the Database Design')
-para('All statements were executed on Oracle Database Free (Oracle 23ai) running inside a Docker container (image gvenzl/oracle-free), using SQL*Plus with the schema user BOOKSTORE. The screenshots show the real output of each statement.')
+para('Executed on Oracle Database Free in Docker using SQL*Plus (user BOOKSTORE).')
 sub('a. SQL Statement to create the tables:')
 code(sqlf('01_create'))
 para('Sample Output:',True)
 image('create_1'); image('create_2')
-para('Structure of the created tables (DESC):',True,align=WD_ALIGN_PARAGRAPH.LEFT); image('describe',5.6)
-page_break()
-sub('b. SQL Statement to INSERT records:')
+para('Table structure (DESC):',True,align=WD_ALIGN_PARAGRAPH.LEFT); image('describe',5.6)
+sub('b. SQL Statement to INSERT records:').paragraph_format.page_break_before=True
 code(sqlf('02a_insert_publisher_customer')+'\n'+sqlf('02b_insert_books')+'\n'+sqlf('02c_insert_purchase'))
 para('Sample Output:',True)
 image('insert1'); image('insert2'); image('insert3')
-para('Data in all tables after the INSERT statements (SELECT * FROM each table):',True,align=WD_ALIGN_PARAGRAPH.LEFT); image('select_all',6.3)
+para('Data in all tables:',True,align=WD_ALIGN_PARAGRAPH.LEFT); image('select_all',6.3)
 sub('c. SQL Statement to UPDATE any record from any table:')
-para('Purpose of SQL statement: This SQL statement updates the price of the e-book "Database Fundamentals" (Book_ID 103) in the BOOK table from 12.00 to 10.50 OMR.')
+para('Purpose of SQL statement: Changes the price of book 103 from 12.00 to 10.50 OMR.')
 code("UPDATE BOOK\nSET    Price = 10.50\nWHERE  Book_ID = 103;")
 para('Sample Output:',True); image('update',5.6)
 sub('c.2 SQL Statement to ALTER a table (add a new column):')
-para('Purpose of SQL statement: This SQL statement adds a new column Membership to the CUSTOMER table, then fills it for the existing customers.')
+para('Purpose of SQL statement: Adds the column Membership to CUSTOMER.')
 code("ALTER TABLE CUSTOMER ADD Membership VARCHAR2(10);\n\nUPDATE CUSTOMER SET Membership = 'Regular';\nCOMMIT;")
 para('Sample Output:',True); image('alter',5.6)
 sub('d. SQL Statement to DELETE any record from any table:')
-para('Purpose of SQL statement: This SQL statement deletes the purchase record number 5004 from the PURCHASE table (the order was cancelled).')
+para('Purpose of SQL statement: Deletes purchase 5004 from PURCHASE.')
 code("DELETE FROM PURCHASE\nWHERE  Purchase_ID = 5004;")
 para('Sample Output:',True); image('delete',5.8)
 sub('e. SQL Statement to SELECT (WHERE and ORDER BY) any record from any table:')
-para('Purpose of SQL statement: This statement displays the books whose price is more than 4 OMR, sorted from the most expensive to the cheapest.')
+para('Purpose of SQL statement: Shows books priced above 4 OMR, highest price first.')
 code(sqlf('06_select'))
 para('Sample Output:',True); image('select_where',5.8)
 sub('f. SQL Statement to SELECT and JOIN tables from 2 tables:')
-para('Purpose of SQL statement: This statement displays the customer name with the purchase number, purchase date, quantity and total amount from the CUSTOMER and PURCHASE tables.')
+para('Purpose of SQL statement: Shows each customer with their purchases from CUSTOMER and PURCHASE.')
 code(sqlf('07_join'))
 para('Sample Output:',True); image('join',6.0)
 sub('g. Sample User Interface')
-para('Oracle APEX was not used; the screen below is a simple prototype of the "New Purchase" data-entry form that uses the same fields as the PURCHASE table.')
+para('Prototype "New Purchase" form (not Oracle APEX).')
 image('ui_purchase',5.8)
 
 # ================= 6. Group =================
