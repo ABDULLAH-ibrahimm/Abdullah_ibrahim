@@ -12,7 +12,7 @@ H=copy.deepcopy(els[30]); TBL=copy.deepcopy(els[53]); GRP=copy.deepcopy(els[135]
 for sec in d.sections:
     ts=sec.header._element.xpath('.//w:t')
     for i,t in enumerate(ts):
-        if t.text=='7' and i>0 and ts[i-1].text.startswith('Section'): t.text='8'
+        if t.text=='7' and i>0 and ts[i-1].text.startswith('Section'): t.text=''; ts[i-1].text=''
 # --- cover page ---
 def set_par(p,text):
     for r in p.runs[1:]: r._r.getparent().remove(r._r)
@@ -21,6 +21,7 @@ for p in d.paragraphs[:30]:
     t=p.text
     if t.startswith('COLLEGE OF COMPUTING'): set_par(p,'College of Computing and Information Sciences')
     elif t.startswith('Fall Semester'): set_par(p,'Fall Semester AY 2026-2027')
+    elif t.startswith('Section:'): set_par(p,'')
     elif t=='<Title>': set_par(p,'Book Store Management System')
     elif t.startswith('In partial fulfillment'): set_par(p,'In part fulfilment of the requirements of')
     elif t=='Id / Complete Name':
