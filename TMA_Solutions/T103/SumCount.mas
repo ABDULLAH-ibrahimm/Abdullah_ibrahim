@@ -1,0 +1,29 @@
+        ORG     190     / Start at 400 (decimal) = 190 (hex)
+        Input           / Read X from the keyboard into AC
+        Store   X       / X <- AC
+        Clear           / AC <- 0
+        Store   Sum     / Sum <- 0
+        Store   Count   / Count <- 0
+Loop,   Load    X       / AC <- X
+        Skipcond 800    / If X > 0 skip next instruction (stay in loop)
+        Jump    Done    / Else (X <= 0) leave the loop
+        Load    Sum     / AC <- Sum
+        Add     X       / AC <- Sum + X
+        Store   Sum     / Sum <- Sum + X
+        Load    X       / AC <- X
+        Subt    Two     / AC <- X - 2
+        Store   X       / X <- X - 2
+        Load    Count   / AC <- Count
+        Add     One     / AC <- Count + 1
+        Store   Count   / Count <- Count + 1
+        Jump    Loop    / Repeat the test
+Done,   Load    Sum     / AC <- Sum
+        Output          / Display Sum
+        Load    Count   / AC <- Count
+        Output          / Display Count
+        Halt            / Terminate the program
+X,      Dec     0       / Current value of X
+Sum,    Dec     0       / Running total
+Count,  Dec     0       / Number of iterations
+One,    Dec     1       / Constant 1
+Two,    Dec     2       / Constant 2
