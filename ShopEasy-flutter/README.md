@@ -11,7 +11,7 @@
 
 ## 🎬 فيديو التشغيل | Demo Video
 
-**Google Drive:** [▶️ مشاهدة الفيديو / Watch the video](https://drive.google.com/PUT-YOUR-VIDEO-LINK-HERE)
+**Google Drive:** [▶️ مشاهدة الفيديو / Watch the video](https://drive.google.com/file/d/1L-K4Xq80Tp5N78A2HM2Sp-wZYRXzMzNv/view?usp=drivesdk)
 
 ---
 
