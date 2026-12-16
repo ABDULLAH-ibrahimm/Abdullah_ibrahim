@@ -113,15 +113,15 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const Spacer(),
-              // Student name (Arabic and English) - left empty on purpose.
+              // Student name (Arabic and English).
               const Text(
-                'إعداد الطالب: ',
+                'إعداد الطالبة: نوره أحمد',
                 textDirection: TextDirection.rtl,
                 style: TextStyle(fontSize: 18, color: Colors.white),
               ),
               const SizedBox(height: 4),
               const Text(
-                'By: ',
+                'By: Noura Ahmed',
                 style: TextStyle(fontSize: 18, color: Colors.white),
               ),
               const SizedBox(height: 24),
